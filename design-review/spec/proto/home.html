@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>观象 · 堪舆图志（甲方向样片 · 首页）</title>
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<div class="mist" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="home.html"><span class="cn">观象</span><span class="en">GUANXIANG</span></a>
+    <nav class="nav">
+      <a href="home.html" aria-current="page">观象</a>
+      <a href="tool-bazi.html">图志</a>
+      <a href="home.html#knowledge">图说</a>
+      <a href="legend.html">图例</a>
+      <a href="home.html#method">方法</a>
+    </nav>
+    <details class="mnav">
+      <summary>菜单</summary>
+      <div class="mnav-list">
+        <a href="home.html">观象</a><a href="tool-bazi.html">图志</a><a href="home.html#knowledge">图说</a><a href="legend.html">图例</a><a href="home.html#method">方法</a>
+      </div>
+    </details>
+    <span class="head-date">2026 / 12 / 15</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= 屏 1 · 观象台 ================= -->
+  <section class="hero">
+    <input class="dir-r" type="radio" name="dir" id="dir-n">
+    <input class="dir-r" type="radio" name="dir" id="dir-ne">
+    <input class="dir-r" type="radio" name="dir" id="dir-e">
+    <input class="dir-r" type="radio" name="dir" id="dir-se">
+    <input class="dir-r" type="radio" name="dir" id="dir-s">
+    <input class="dir-r" type="radio" name="dir" id="dir-sw">
+    <input class="dir-r" type="radio" name="dir" id="dir-w">
+    <input class="dir-r" type="radio" name="dir" id="dir-nw">
+
+    <div class="hero-plate">
+      <div class="plate-frame">
+        <svg viewBox="0 0 800 600" role="img" aria-label="宅向盘：二十四山刻度环、八方位扇区、九宫格与门位">
+          <rect x="8" y="6" width="784" height="588" fill="none" stroke="#D8CEBB" stroke-width=".8"/>
+          <rect x="14" y="12" width="772" height="576" fill="none" stroke="#D8CEBB" stroke-width=".4"/>
+
+          <!-- 八方位扇区 -->
+          <g>
+            <path class="sector n"  d="M325.0,118.9 A196,196 0 0 1 475.0,118.9 L496.4,67.2 A252,252 0 0 0 303.6,67.2 Z"/>
+            <path class="sector ne" d="M475.0,118.9 A196,196 0 0 1 581.1,225.0 L632.8,203.6 A252,252 0 0 0 496.4,67.2 Z"/>
+            <path class="sector e"  d="M581.1,225.0 A196,196 0 0 1 581.1,375.0 L632.8,396.4 A252,252 0 0 0 632.8,203.6 Z"/>
+            <path class="sector se" d="M581.1,375.0 A196,196 0 0 1 475.0,481.1 L496.4,532.8 A252,252 0 0 0 632.8,396.4 Z"/>
+            <path class="sector s"  d="M475.0,481.1 A196,196 0 0 1 325.0,481.1 L303.6,532.8 A252,252 0 0 0 496.4,532.8 Z"/>
+            <path class="sector sw" d="M325.0,481.1 A196,196 0 0 1 218.9,375.0 L167.2,396.4 A252,252 0 0 0 303.6,532.8 Z"/>
+            <path class="sector w"  d="M218.9,375.0 A196,196 0 0 1 218.9,225.0 L167.2,203.6 A252,252 0 0 0 167.2,396.4 Z"/>
+            <path class="sector nw" d="M218.9,225.0 A196,196 0 0 1 325.0,118.9 L303.6,67.2 A252,252 0 0 0 167.2,203.6 Z"/>
+          </g>
+
+          <!-- 定位环 -->
+          <g fill="none" stroke="#E5DBC9" stroke-width=".8">
+            <circle cx="400" cy="300" r="196"/><circle cx="400" cy="300" r="252"/>
+          </g>
+
+          <!-- 二十四山刻度 -->
+          <g stroke="#6E5138" stroke-linecap="round">
+            <line x1="400.0" y1="46.0" x2="400.0" y2="32.0" stroke-width="1.2"/><line x1="467.6" y1="47.9" x2="469.4" y2="41.1" stroke-width="0.8"/><line x1="530.5" y1="74.0" x2="534.0" y2="67.9" stroke-width="0.8"/><line x1="579.6" y1="120.4" x2="589.5" y2="110.5" stroke-width="1.2"/><line x1="626.0" y1="169.5" x2="632.1" y2="166.0" stroke-width="0.8"/><line x1="652.1" y1="232.4" x2="658.9" y2="230.6" stroke-width="0.8"/><line x1="654.0" y1="300.0" x2="668.0" y2="300.0" stroke-width="1.2"/><line x1="652.1" y1="367.6" x2="658.9" y2="369.4" stroke-width="0.8"/><line x1="626.0" y1="430.5" x2="632.1" y2="434.0" stroke-width="0.8"/><line x1="579.6" y1="479.6" x2="589.5" y2="489.5" stroke-width="1.2"/><line x1="530.5" y1="526.0" x2="534.0" y2="532.1" stroke-width="0.8"/><line x1="467.6" y1="552.1" x2="469.4" y2="558.9" stroke-width="0.8"/><line x1="400.0" y1="554.0" x2="400.0" y2="568.0" stroke-width="1.2"/><line x1="332.4" y1="552.1" x2="330.6" y2="558.9" stroke-width="0.8"/><line x1="269.5" y1="526.0" x2="266.0" y2="532.1" stroke-width="0.8"/><line x1="220.4" y1="479.6" x2="210.5" y2="489.5" stroke-width="1.2"/><line x1="174.0" y1="430.5" x2="167.9" y2="434.0" stroke-width="0.8"/><line x1="147.9" y1="367.6" x2="141.1" y2="369.4" stroke-width="0.8"/><line x1="146.0" y1="300.0" x2="132.0" y2="300.0" stroke-width="1.2"/><line x1="147.9" y1="232.4" x2="141.1" y2="230.6" stroke-width="0.8"/><line x1="174.0" y1="169.5" x2="167.9" y2="166.0" stroke-width="0.8"/><line x1="220.4" y1="120.4" x2="210.5" y2="110.5" stroke-width="1.2"/><line x1="269.5" y1="74.0" x2="266.0" y2="67.9" stroke-width="0.8"/><line x1="332.4" y1="47.9" x2="330.6" y2="41.1" stroke-width="0.8"/>
+          </g>
+
+          <!-- 山名（可被选中态染色） -->
+          <g font-family="serif" font-size="16" fill="#2B2723" text-anchor="middle" dominant-baseline="middle">
+            <text class="shan n" x="400" y="76">子</text>
+            <text class="shan ne" x="558" y="142">艮</text>
+            <text class="shan e" x="624" y="300">卯</text>
+            <text class="shan se" x="558" y="458">巽</text>
+            <text class="shan s" x="400" y="524">午</text>
+            <text class="shan sw" x="242" y="458">坤</text>
+            <text class="shan w" x="176" y="300">酉</text>
+            <text class="shan nw" x="242" y="142">乾</text>
+          </g>
+
+          <!-- 方位名 -->
+          <g class="desk-only" font-family="serif" font-size="14" fill="#6B6459" text-anchor="middle" dominant-baseline="middle" letter-spacing="2">
+            <text x="400" y="18">北</text><text x="599" y="101">东北</text><text x="682" y="300">东</text>
+            <text x="599" y="499">东南</text><text x="400" y="582">南</text><text x="201" y="499">西南</text>
+            <text x="118" y="300">西</text><text x="201" y="101">西北</text>
+          </g>
+
+          <!-- 九宫 -->
+          <g stroke="#C9A87B" stroke-width=".6" opacity=".6">
+            <rect x="270" y="170" width="260" height="260" fill="none" stroke-dasharray="4 4"/>
+            <line x1="356.7" y1="170" x2="356.7" y2="430" stroke-dasharray="4 4"/>
+            <line x1="443.3" y1="170" x2="443.3" y2="430" stroke-dasharray="4 4"/>
+            <line x1="270" y1="256.7" x2="530" y2="256.7" stroke-dasharray="4 4"/>
+            <line x1="270" y1="343.3" x2="530" y2="343.3" stroke-dasharray="4 4"/>
+          </g>
+
+          <!-- 门位（南侧缺口 + 箭头） -->
+          <g stroke="#6E5138" stroke-width="1" fill="none" stroke-linecap="round">
+            <line x1="372" y1="430" x2="428" y2="430" stroke="#FBF8F1" stroke-width="3"/>
+            <path d="M400 428 L400 452 M394 446 L400 452 L406 446"/>
+          </g>
+
+          <!-- 宅心 -->
+          <circle cx="400" cy="300" r="9" fill="none" stroke="#9C3B2E" stroke-width=".8"/>
+          <circle cx="400" cy="300" r="3" fill="#9C3B2E"/>
+
+          <!-- 图例与编号 -->
+          <g class="desk-only" font-family="sans-serif" font-size="15" fill="#6B6459">
+            <circle cx="34" cy="536" r="2.6" fill="#9C3B2E"/>
+            <text x="44" y="540">吉位</text>
+            <circle cx="98" cy="536" r="2.6" fill="none" stroke="#8A8274" stroke-dasharray="1 1"/>
+            <text x="108" y="540">需议</text>
+            <path d="M164 536 L186 536" stroke="#6E5138" stroke-width=".8"/>
+            <text x="192" y="540">门位</text>
+            <text x="766" y="576" text-anchor="end">图版 002-A · 八宅 · 依《八宅明镜》通行本</text>
+          </g>
+        </svg>
+
+        <!-- 8 个方位热区（透明命中层，山名由图内文字承担） -->
+        <label class="hit n"  for="dir-n"  style="left:50%;top:12.7%" aria-label="正北 子山 坎卦"></label>
+        <label class="hit ne" for="dir-ne" style="left:69.8%;top:23.6%" aria-label="东北 艮山"></label>
+        <label class="hit e"  for="dir-e"  style="left:78%;top:50%" aria-label="正东 卯山"></label>
+        <label class="hit se" for="dir-se" style="left:69.8%;top:76.4%" aria-label="东南 巽山"></label>
+        <label class="hit s"  for="dir-s"  style="left:50%;top:87.3%" aria-label="正南 午山"></label>
+        <label class="hit sw" for="dir-sw" style="left:30.2%;top:76.4%" aria-label="西南 坤山"></label>
+        <label class="hit w"  for="dir-w"  style="left:22%;top:50%" aria-label="正西 酉山"></label>
+        <label class="hit nw" for="dir-nw" style="left:30.2%;top:23.6%" aria-label="西北 乾山"></label>
+        <label class="hit center" for="dir-n" style="left:50%;top:50%;width:72px;height:72px" aria-label="宅心 中宫"></label>
+        <label class="hit door" for="dir-s" style="left:50%;top:73.5%;width:72px;height:40px" aria-label="门位"></label>
+      </div>
+
+      <div class="plate-legend mobile-legend">
+        <span><b>●</b> 吉位</span><span><b>○</b> 需议</span><span><b>—</b> 门位</span>
+        <span class="mobile-only muted">图版 002-A · 依《八宅明镜》通行本</span>
+      </div>
+    </div>
+
+    <aside class="hero-side">
+      <div class="daybar">
+        <div class="row"><span class="k">节气</span><span class="v">大雪 · 第 8 日 <span class="muted">/ 距冬至 6 天</span></span></div>
+        <div class="row"><span class="k">日干支</span><span class="v">癸亥 <span class="muted">· 水 · 冲蛇</span></span></div>
+        <div class="row"><span class="k">宜</span><span class="v"><em>入宅 · 安床 · 开市</em></span></div>
+      </div>
+
+      <div class="dir-note">
+        <div class="ph">点一处方位，看它在八宅里的说法。</div>
+        <div class="n n"><div class="t">正北 · 坎 <em>伏位</em></div><p>坐向之本位。宅心以北，多作安定与储纳之用；与门位相对时需看动线。</p><a class="lg" href="legend-detail.html">查看图例：二十四山 →</a></div>
+        <div class="n ne"><div class="t">东北 · 艮 <em>五鬼</em></div><p>八宅列为需议之位。若为厨房或长住空间，建议优先确认通风与采光，而非只改方位。</p><a class="lg" href="legend-detail.html">查看图例：八游星 →</a></div>
+        <div class="n e"><div class="t">正东 · 震 <em>天医</em></div><p>四吉之一。传统上对应生长与调养；实际使用中以安静、通风为先。</p><a class="lg" href="legend-detail.html">查看图例：八游星 →</a></div>
+        <div class="n se"><div class="t">东南 · 巽 <em>生气</em></div><p>四吉之首。传统视为进气、生机之位，常与入口、书房、起居相关。</p><a class="lg" href="legend-detail.html">查看图例：二十四山 →</a></div>
+        <div class="n s"><div class="t">正南 · 离 <em>延年</em></div><p>四吉之一。日照最足，需同时考虑遮阳与通风，不以"吉位"替代实际热环境判断。</p><a class="lg" href="legend-detail.html">查看图例：八游星 →</a></div>
+        <div class="n sw"><div class="t">西南 · 坤 <em>绝命</em></div><p>八宅列为需议之位。工具只标注方位属性，不对居住者下断语。</p><a class="lg" href="legend-detail.html">查看图例：八游星 →</a></div>
+        <div class="n w"><div class="t">正西 · 兑 <em>祸害</em></div><p>八宅列为需议之位。西晒与方位属性是两件事，需分别评估。</p><a class="lg" href="legend-detail.html">查看图例：八游星 →</a></div>
+        <div class="n nw"><div class="t">西北 · 乾 <em>六煞</em></div><p>八宅列为需议之位。若为主卧或书房，优先看门窗与动线。</p><a class="lg" href="legend-detail.html">查看图例：八游星 →</a></div>
+      </div>
+
+      <p class="claim">风水不是判词，<br>是一张可以核对的图。</p>
+      <p class="subclaim">五项本地计算 · 规则写在结果里 · 数据不出本机</p>
+      <div class="hero-cta">
+        <a class="btn" href="tool-bazi.html">开始定向</a>
+        <a class="link-arrow" href="home.html#knowledge">先读《罗盘怎么看》</a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ================= 屏 2 · 可算之器 ================= -->
+  <section class="section" id="calc">
+    <div class="section-head">
+      <span class="idx">壹</span>
+      <div class="txt"><h2>五项可本地计算</h2><p>结果不是一句话，而是一张换算表、一条计算链和一段边界。</p></div>
+      <a class="more" href="tool-bazi.html">查看全部 14 项 →</a>
+    </div>
+
+    <div class="calc-list">
+      <a class="calc-row" href="tool-bazi.html">
+        <span class="no">壹</span>
+        <span class="thumb"><svg viewBox="0 0 80 60"><rect x="1" y="1" width="78" height="58" fill="none" stroke="#D8CEBB"/><circle cx="40" cy="30" r="18" fill="none" stroke="#6E5138" stroke-width=".8"/><circle cx="40" cy="30" r="11" fill="none" stroke="#C9A87B" stroke-width=".6"/><path d="M40 30 L40 14" stroke="#9C3B2E" stroke-width="1.2"/><circle cx="40" cy="30" r="1.6" fill="#9C3B2E"/><path d="M40 44 L40 52 M36 48 L40 52 L44 48" stroke="#6E5138" stroke-width=".7" fill="none"/></svg></span>
+        <span><span class="name">宅向推生年</span><span class="chain">坐向 + 生年 → 宅卦 / 命卦 → 八方位</span></span>
+        <span class="go">开始定向 →</span>
+      </a>
+      <a class="calc-row" href="tool-bazi.html">
+        <span class="no">贰</span>
+        <span class="thumb"><svg viewBox="0 0 80 60"><rect x="1" y="1" width="78" height="58" fill="none" stroke="#D8CEBB"/><g stroke="#C9A87B" stroke-width=".7"><line x1="22" y1="10" x2="22" y2="50"/><line x1="36" y1="10" x2="36" y2="50"/><line x1="50" y1="10" x2="50" y2="50"/></g><g font-family="serif" font-size="11" fill="#2B2723" text-anchor="middle"><text x="22" y="26">庚</text><text x="36" y="26">壬</text><text x="50" y="26">辛</text><text x="22" y="42">午</text><text x="36" y="42">午</text><text x="50" y="42">亥</text></g><circle cx="56" cy="20" r="2.4" fill="#9C3B2E"/></svg></span>
+        <span><span class="name">四柱八字</span><span class="chain">出生时间 → 干支四柱 → 五行与十神</span></span>
+        <span class="go">开始排盘 →</span>
+      </a>
+      <a class="calc-row" href="tool-bazi.html">
+        <span class="no">叁</span>
+        <span class="thumb"><svg viewBox="0 0 80 60"><rect x="1" y="1" width="78" height="58" fill="none" stroke="#D8CEBB"/><g stroke="#C9A87B" stroke-width=".6" fill="none"><rect x="14" y="14" width="18" height="32"/><rect x="32" y="14" width="18" height="32"/><rect x="50" y="14" width="18" height="32"/></g><g font-family="serif" font-size="9" fill="#2B2723" text-anchor="middle"><text x="23" y="26">蘇</text><text x="41" y="26">知</text><text x="59" y="26">遠</text><text x="23" y="38">19</text><text x="41" y="38">8</text><text x="59" y="38">17</text></g></svg></span>
+        <span><span class="name">姓名五格</span><span class="chain">用字 → 繁体笔画 → 五格与三才</span></span>
+        <span class="go">开始计算 →</span>
+      </a>
+      <a class="calc-row" href="tool-bazi.html">
+        <span class="no">肆</span>
+        <span class="thumb"><svg viewBox="0 0 80 60"><rect x="1" y="1" width="78" height="58" fill="none" stroke="#D8CEBB"/><path d="M26 44 L54 44 L50 22 L30 22 Z" fill="none" stroke="#6E5138" stroke-width=".8"/><path d="M40 18 L40 44" stroke="#C9A87B" stroke-width=".6"/><circle cx="40" cy="18" r="2.6" fill="#9C3B2E"/><g stroke="#C9A87B" stroke-width=".5"><line x1="30" y1="30" x2="50" y2="30"/><line x1="29" y1="37" x2="51" y2="37"/></g></svg></span>
+        <span><span class="name">称骨算命</span><span class="chain">年 / 月 / 日 / 时 → 四项骨重 → 合计</span></span>
+        <span class="go">开始计算 →</span>
+      </a>
+      <a class="calc-row" href="tool-bazi.html">
+        <span class="no">伍</span>
+        <span class="thumb"><svg viewBox="0 0 80 60"><rect x="1" y="1" width="78" height="58" fill="none" stroke="#D8CEBB"/><g stroke="#6E5138" stroke-width=".8" fill="none"><path d="M40 12 L40 20"/><path d="M40 20 L26 28 M40 20 L54 28"/><path d="M26 28 L20 40 M26 28 L32 40"/><path d="M54 28 L48 40 M54 28 L60 40"/></g><circle cx="40" cy="20" r="2" fill="#9C3B2E"/><circle cx="26" cy="28" r="1.6" fill="#6E5138"/><circle cx="54" cy="28" r="1.6" fill="#6E5138"/></svg></span>
+        <span><span class="name">梅花易数</span><span class="chain">时间或数字 → 上卦 / 下卦 → 动爻</span></span>
+        <span class="go">开始起卦 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 屏 3 · 图说 ================= -->
+  <section class="section" id="knowledge">
+    <div class="section-head">
+      <span class="idx">贰</span>
+      <div class="txt"><h2>图说</h2><p>先读懂概念与边界，再决定要不要用工具。</p></div>
+      <a class="more" href="home.html#knowledge">查看全部 12 篇 →</a>
+    </div>
+
+    <a class="feat" href="home.html#knowledge">
+      <span class="media">
+        <svg viewBox="0 0 400 300" aria-hidden="true">
+          <rect width="400" height="300" fill="#FBF8F1"/>
+          <g stroke="#6E5138" stroke-width=".7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M28 232 L74 168 L96 196 L128 140 L156 184 L180 160 L212 232"/>
+            <path d="M196 232 L236 176 L256 200 L286 156 L312 190 L336 168 L372 232"/>
+            <path d="M128 140 L120 184 M74 168 L84 196"/>
+          </g>
+          <g stroke="#C9A87B" stroke-width=".5" fill="none" stroke-linecap="round">
+            <path d="M24 252 C72 244 120 250 168 244 C216 238 264 246 312 240 C340 236 362 238 380 234"/>
+            <path d="M40 268 C88 262 136 266 184 260"/>
+          </g>
+          <g stroke="#C9A87B" stroke-width=".4" fill="none" stroke-dasharray="5 6" opacity=".85">
+            <path d="M20 208 C92 196 164 202 236 190 C292 180 344 184 384 176"/>
+          </g>
+          <circle cx="318" cy="96" r="4" fill="#9C3B2E"/>
+          <text x="24" y="288" font-size="11" fill="#6B6459" font-family="serif">图版 004 · 气与形 · 线描</text>
+        </svg>
+      </span>
+      <span>
+        <span class="meta">风水基础 · 6 分钟 · 术语 4 个</span>
+        <h3>什么是风水：从「气」的流动开始</h3>
+        <p>风水讨论的是环境与人的关系，核心是「气」如何在空间中流动与停留。先把概念讲清，再谈方位与工具。</p>
+        <span class="link-arrow" style="display:inline-block;margin-top:14px">开卷</span>
+      </span>
+    </a>
+
+    <div class="rows">
+      <a class="row" href="home.html#knowledge">
+        <span class="no">壹</span>
+        <span><span class="t">罗盘怎么看：圈层、指针与使用边界</span><span class="d">圈层越多不代表越准；关键是测量口径与干扰排除。</span></span>
+        <span class="m">居住空间 · 7 分钟</span>
+      </a>
+      <a class="row" href="home.html#knowledge">
+        <span class="no">贰</span>
+        <span><span class="t">八卦与方位：一张图看懂八个方向</span><span class="d">八卦是风水与卦象共同的方位语言。</span></span>
+        <span class="m">风水基础 · 5 分钟</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 屏 4 · 图例 ================= -->
+  <section class="section" id="legend">
+    <div class="section-head">
+      <span class="idx">叁</span>
+      <div class="txt"><h2>图例 · 十二则</h2><p>每个术语都有符号、口径与出处；点开能看到它被哪几项工具使用。</p></div>
+      <a class="more" href="legend.html">查看全部 12 条 →</a>
+    </div>
+
+    <div class="legend-grid">
+      <a class="lg-card" href="legend-detail.html">
+        <span class="sym"><svg viewBox="0 0 52 52"><g stroke="#6E5138" stroke-width=".8" fill="none"><circle cx="26" cy="26" r="19"/><circle cx="26" cy="26" r="12" stroke-dasharray="3 3"/></g><g stroke="#A97F52" stroke-width=".6"><line x1="26" y1="7" x2="26" y2="12"/><line x1="26" y1="40" x2="26" y2="45"/><line x1="7" y1="26" x2="12" y2="26"/><line x1="40" y1="26" x2="45" y2="26"/></g><circle cx="26" cy="26" r="2" fill="#9C3B2E"/></svg></span>
+        <span class="term">二十四山</span>
+        <span class="def">把 360° 等分为 24 个 15° 方位，由十二地支、八天干与四维组成，子为正北。</span>
+        <span class="src">《协纪辨方书》方位体系</span>
+      </a>
+      <a class="lg-card" href="legend-detail.html">
+        <span class="sym"><svg viewBox="0 0 52 52"><g stroke="#6E5138" stroke-width=".8" fill="none"><rect x="10" y="10" width="32" height="32"/><path d="M26 10 L26 42 M10 26 L42 26" stroke-dasharray="3 3"/></g><circle cx="26" cy="26" r="2.4" fill="#9C3B2E"/><g stroke="#A97F52" stroke-width=".6"><path d="M26 42 L26 46 M23 43.5 L26 46 L29 43.5"/></g></svg></span>
+        <span class="term">宅卦</span>
+        <span class="def">由住宅坐方所属卦定出的卦，用于判定东四宅／西四宅与大游年八方位。</span>
+        <span class="src">《阳宅三要》通行本</span>
+      </a>
+      <a class="lg-card" href="legend-detail.html">
+        <span class="sym"><svg viewBox="0 0 52 52"><g stroke="#6E5138" stroke-width=".8" fill="none"><rect x="11" y="11" width="30" height="30"/></g><g font-family="serif" font-size="10" fill="#2B2723" text-anchor="middle"><text x="26" y="27">五</text></g><circle cx="37" cy="15" r="2.2" fill="#9C3B2E"/></svg></span>
+        <span class="term">命卦</span>
+        <span class="def">按出生年份换算出的九宫卦，用于判定东四命／西四命；男寄坤、女寄艮。</span>
+        <span class="src">八宅通行算法 · 本站按公历年份</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 屏 5 · 方法 ================= -->
+  <section class="section" id="method">
+    <div class="section-head">
+      <span class="idx">肆</span>
+      <div class="txt"><h2>这套站点的做法</h2><p>不追求算得准，只追求每一步都看得见、查得到。</p></div>
+      <a class="more" href="home.html#method">方法全文 →</a>
+    </div>
+
+    <div class="method">
+      <div><h3>规则写得出来</h3><p>每项计算列出采用的规则、历法口径与换算步骤；口径与代码不一致时，以页面写的为准去改实现。</p></div>
+      <div><h3>数据不出本机</h3><p>所有换算在浏览器内完成，不上传输入、不写后端、不写入 URL。刷新即回到空表单。</p></div>
+      <div><h3>边界明写在结果里</h3><p>结果同时说明它不能解释什么，不构成医疗、法律、投资或婚姻决策建议。</p></div>
+    </div>
+
+    <div class="notice">
+      <span>本站内容仅用于传统文化研究与产品交互演示，不构成任何现实决策建议。</span>
+      <span>更订 2026-12-15 · 命卦口径改为公历年份</span>
+      <span>更订 2026-12-15 · 子时换日标注 lunar 默认</span>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="foot-brand">观象</div>
+      <div class="foot-cols">
+        <div><b>站点</b><a href="home.html">观象</a><br><a href="tool-bazi.html">图志</a><br><a href="home.html#knowledge">图说</a><br><a href="legend.html">图例</a></div>
+        <div><b>工具</b><a href="tool-bazi.html">四柱八字</a><br><a href="tool-bazi.html">宅向推生年</a><br><a href="tool-bazi.html">姓名五格</a><br><a href="tool-bazi.html">称骨 · 梅花</a></div>
+        <div><b>声明</b>本地计算，不上传输入<br>不提供付费咨询与大师推荐<br>不构成任何决策建议<br>备案号占位</div>
+      </div>
+      <div class="foot-meta">甲方向 · 高保真样片<br>结构说明见 design-review/spec/<br>不含业务逻辑</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

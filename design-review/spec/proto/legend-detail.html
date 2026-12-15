@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>观象 · 图例 · 命卦（甲方向样片）</title>
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<div class="mist" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="home.html"><span class="cn">观象</span><span class="en">GUANXIANG</span></a>
+    <nav class="nav">
+      <a href="home.html">观象</a>
+      <a href="tool-bazi.html">图志</a>
+      <a href="home.html#knowledge">图说</a>
+      <a href="legend.html" aria-current="page">图例</a>
+      <a href="home.html#method">方法</a>
+    </nav>
+    <details class="mnav">
+      <summary>菜单</summary>
+      <div class="mnav-list">
+        <a href="home.html">观象</a><a href="tool-bazi.html">图志</a><a href="home.html#knowledge">图说</a><a href="legend.html">图例</a><a href="home.html#method">方法</a>
+      </div>
+    </details>
+    <span class="head-date">2026 / 12 / 15</span>
+  </div>
+</header>
+
+<main class="wrap wrap-tight">
+  <div class="crumb"><a href="legend.html">图例库</a> / 命</div>
+
+  <div class="ld-top">
+    <div class="ld-sym">
+      <svg viewBox="0 0 200 200" role="img" aria-label="命卦符号：九宫格中标出中宫与男寄坤、女寄艮">
+        <g stroke="#C9A87B" stroke-width=".8" fill="none">
+          <rect x="30" y="30" width="140" height="140"/>
+          <line x1="76.7" y1="30" x2="76.7" y2="170"/>
+          <line x1="123.3" y1="30" x2="123.3" y2="170"/>
+          <line x1="30" y1="76.7" x2="170" y2="76.7"/>
+          <line x1="30" y1="123.3" x2="170" y2="123.3"/>
+        </g>
+        <g font-family="serif" font-size="15" fill="#4A443C" text-anchor="middle">
+          <text x="53" y="60">巽</text><text x="100" y="60">离</text><text x="147" y="60">坤</text>
+          <text x="53" y="105">震</text><text x="100" y="105">五</text><text x="147" y="105">兑</text>
+          <text x="53" y="150">艮</text><text x="100" y="150">坎</text><text x="147" y="150">乾</text>
+        </g>
+        <circle cx="100" cy="100" r="3" fill="#9C3B2E"/>
+        <g stroke="#9C3B2E" stroke-width=".9" fill="none">
+          <path d="M137 55 L157 55 M147 45 L147 65"/>
+        </g>
+        <text x="100" y="190" font-family="serif" font-size="12" fill="#6B6459" text-anchor="middle">九宫 · 中宫五寄坤（男）／艮（女）</text>
+      </svg>
+    </div>
+
+    <div>
+      <div class="kicker">图例 · 命 · MING GUA</div>
+      <h1 class="h1" style="margin-top:8px">命卦</h1>
+      <p class="ld-def">按出生年份换算出的九宫卦，用于判定东四命／西四命；男寄坤、女寄艮。</p>
+      <p class="ld-where">你会遇到它：宅命相配、卧室与书桌方位建议、工具箱的「宅向推生年」。</p>
+      <p class="micro muted" style="margin-top:14px">别名：本命卦 · 命卦数 ｜ 关联工具 1 ｜ 关联文章 1</p>
+    </div>
+  </div>
+
+  <section class="section" style="--space-section:56px">
+    <div class="section-head">
+      <span class="idx">壹</span>
+      <div class="txt"><h2>口径</h2><p>采纳什么、不采纳什么，以及为什么。</p></div>
+    </div>
+
+    <table class="spec">
+      <thead><tr><th style="width:22%">项</th><th>本站采用</th></tr></thead>
+      <tbody>
+        <tr><td class="k">年份基准</td><td><b>按公历年份，不做立春分界。</b>1–2 月出生者在结果边界中提示复核。</td></tr>
+        <tr><td class="k">计算公式</td><td>≤1999：男 <code>(100−yy) mod 9</code>、女 <code>(yy−4) mod 9</code>；≥2000：男 <code>(99−yy) mod 9</code>、女 <code>(yy+6) mod 9</code>。</td></tr>
+        <tr><td class="k">余数处理</td><td>余 0 作 9；余 5 男寄坤、女寄艮。</td></tr>
+        <tr><td class="k">映射</td><td>1 坎 · 2 坤 · 3 震 · 4 巽 · 6 乾 · 7 兑 · 8 艮 · 9 离。</td></tr>
+        <tr><td class="k">支持范围</td><td>1900–2099 年。</td></tr>
+        <tr><td class="k">实现依据</td><td>与 <code>guanxiang/calc.js</code> 的 <code>mingGua()</code> 逐行一致（2026-12-15 核对）。</td></tr>
+      </tbody>
+    </table>
+
+    <table class="spec">
+      <thead><tr><th style="width:22%">未采纳</th><th style="width:38%">说法</th><th>为什么不用</th></tr></thead>
+      <tbody>
+        <tr><td class="k">立春分界</td><td>以立春为年份分界计算命卦</td><td class="why">民间两派并存。本站已明确「按公历年份」，若改用立春分界，需同时改实现与全部示例，否则页面与代码两套说法。</td></tr>
+        <tr><td class="k">农历年</td><td>以农历年（春节为界）换算</td><td class="why">与实现不一致会自相矛盾；且用户输入本身就是公历。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" style="--space-section:56px">
+    <div class="section-head">
+      <span class="idx">贰</span>
+      <div class="txt"><h2>出处</h2><p>版本不明的显式标注，不假装严谨。</p></div>
+    </div>
+    <div class="kv"><span class="k">典籍</span><span class="v">《八宅明镜》系（旧题箬冠道人）· 通行本<span class="pending" style="margin-left:8px">版本待校</span></span></div>
+    <div class="kv"><span class="k">旁参</span><span class="v">《阳宅三要》（清·赵九峰）· 东四／西四分组</span></div>
+    <div class="kv"><span class="k">算法</span><span class="v">本站 <code>calc.js</code> `mingGua()`，2026-12 核对；支持 1900–2099</span></div>
+    <div class="kv"><span class="k">校订</span><span class="v">阶段 3 需补齐具体印本、卷次与页码；补齐后移除「待校」</span></div>
+  </section>
+
+  <section class="section" style="--space-section:56px">
+    <div class="section-head">
+      <span class="idx">叁</span>
+      <div class="txt"><h2>边界</h2></div>
+    </div>
+    <div class="bound" style="margin-top:0">
+      ① 仅支持 1900–2099；② 1–2 月出生存在跨年歧义；③ 命卦只用于「宅命关系」分类，不推断性格、健康、财运与吉凶；④ 采光、噪音、通勤与预算的重要性高于方位匹配。
+    </div>
+  </section>
+
+  <section class="section" style="--space-section:56px">
+    <div class="section-head">
+      <span class="idx">肆</span>
+      <div class="txt"><h2>关联</h2></div>
+    </div>
+    <div class="rows">
+      <a class="row" href="tool-bazi.html">
+        <span class="no">工</span>
+        <span><span class="t">宅向推生年</span><span class="d">用命卦与宅卦判定东四／西四。</span></span>
+        <span class="m">本地计算</span>
+      </a>
+      <a class="row" href="home.html#knowledge">
+        <span class="no">文</span>
+        <span><span class="t">宅命关系：先分清东四西四</span><span class="d">规划中 · 与图例同步发布。</span></span>
+        <span class="m">居住空间</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" style="--space-section:56px">
+    <div class="section-head">
+      <span class="idx">伍</span>
+      <div class="txt"><h2>更订</h2></div>
+    </div>
+    <table class="spec">
+      <thead><tr><th style="width:18%">版本</th><th style="width:18%">日期</th><th style="width:20%">审校</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td class="k">1.0</td><td>2026-12-15</td><td>架构 · 内容</td><td class="why">首版：明确按公历年份，与 calc.js 对齐；标注版本待校。</td></tr>
+      </tbody>
+    </table>
+    <p class="micro muted" style="margin-top:16px"><a class="link-arrow" href="legend.html" style="font-size:12px">返回图例库</a> · <a class="link-arrow" href="home.html#method" style="font-size:12px">口径总表</a></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="foot-brand">观象</div>
+      <div class="foot-cols">
+        <div><b>站点</b><a href="home.html">观象</a><br><a href="tool-bazi.html">图志</a><br><a href="legend.html">图例</a></div>
+        <div><b>口径</b>命卦按公历年份<br>子时换日按 lunar 默认<br>五格按繁体常用字笔画</div>
+        <div><b>声明</b>本地计算，不上传输入<br>不提供付费咨询<br>不构成任何决策建议</div>
+      </div>
+      <div class="foot-meta">甲方向 · 高保真样片<br>对应 spec/04-legend.md §3 第 03 条<br>不含业务逻辑</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

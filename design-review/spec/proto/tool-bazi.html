@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>观象 · 四柱八字（甲方向样片 · 工具页）</title>
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<div class="mist" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="home.html"><span class="cn">观象</span><span class="en">GUANXIANG</span></a>
+    <nav class="nav">
+      <a href="home.html">观象</a>
+      <a href="tool-bazi.html" aria-current="page">图志</a>
+      <a href="home.html#knowledge">图说</a>
+      <a href="legend.html">图例</a>
+      <a href="home.html#method">方法</a>
+    </nav>
+    <details class="mnav">
+      <summary>菜单</summary>
+      <div class="mnav-list">
+        <a href="home.html">观象</a><a href="tool-bazi.html">图志</a><a href="home.html#knowledge">图说</a><a href="legend.html">图例</a><a href="home.html#method">方法</a>
+      </div>
+    </details>
+    <span class="head-date">2026 / 12 / 15</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb">图志 / 命理 / 四柱八字</div>
+
+  <div class="page-head">
+    <span class="idx">贰</span>
+    <div>
+      <h1>四柱八字</h1>
+      <p class="sub">出生时间 → 干支四柱 → 五行与十神。结果附换算链与边界。</p>
+    </div>
+    <div class="page-actions">
+      <span class="badge calc">本地计算</span>
+      <a class="link-arrow" href="#result">填入示例</a>
+    </div>
+  </div>
+
+  <div class="tool-layout">
+
+    <!-- 左：表单 -->
+    <section class="panel">
+      <h3>输入</h3>
+      <div class="field">
+        <label for="d">出生日期（公历）</label>
+        <div class="ctl" id="d">1990-06-15</div>
+      </div>
+      <div class="field">
+        <label for="t">出生时间</label>
+        <div class="ctl focus" id="t">14:30</div>
+        <div class="hint">未勾选「时辰不详」时按 23:00 换日</div>
+      </div>
+      <div class="field">
+        <label>性别</label>
+        <div class="seg"><span class="on">男</span><span>女</span></div>
+      </div>
+      <div class="field">
+        <label>历法</label>
+        <div class="seg"><span class="on">公历</span><span>农历</span></div>
+      </div>
+      <div class="field">
+        <label>真太阳时</label>
+        <div class="seg"><span class="on">不启用</span><span>启用</span></div>
+        <div class="hint">本站暂不校正出生地经度</div>
+      </div>
+      <a class="btn" href="#result" style="width:100%">开始排盘</a>
+      <p class="micro muted" style="margin:12px 0 0">口径：年柱以立春为界 · 23:00 起进日柱 · 未做真太阳时校正。<a class="link-arrow" href="home.html#method" style="font-size:12px">方法与口径</a></p>
+    </section>
+
+    <!-- 中：图版 -->
+    <section class="plate-sec">
+      <div class="tool-plate">
+        <svg viewBox="0 0 720 540" role="img" aria-label="四柱盘：年柱庚午、月柱壬午、日柱辛亥、时柱乙未">
+          <g stroke="#C9A87B" stroke-width=".6" fill="none">
+            <rect x="60" y="90" width="132" height="300"/>
+            <rect x="216" y="90" width="132" height="300"/>
+            <rect x="372" y="90" width="132" height="300"/>
+            <rect x="528" y="90" width="132" height="300"/>
+          </g>
+          <g class="desk-only" font-family="serif" font-size="16" fill="#5C564B" text-anchor="middle" letter-spacing="3">
+            <text x="126" y="78">年柱</text><text x="282" y="78">月柱</text><text x="438" y="78">日柱</text><text x="594" y="78">时柱</text>
+          </g>
+          <g font-family="serif" font-size="46" fill="#2B2723" text-anchor="middle">
+            <text x="126" y="186">庚</text><text x="282" y="186">壬</text><text x="438" y="186">辛</text><text x="594" y="186">乙</text>
+            <text x="126" y="272">午</text><text x="282" y="272">午</text><text x="438" y="272">亥</text><text x="594" y="272">未</text>
+          </g>
+          <g class="desk-only" font-family="sans-serif" font-size="15" fill="#6B6459" text-anchor="middle">
+            <text x="126" y="316">藏干 丁 · 己</text><text x="282" y="316">藏干 丁 · 己</text>
+            <text x="438" y="316">藏干 壬 · 甲</text><text x="594" y="316">藏干 己 · 丁 · 乙</text>
+            <text x="126" y="372">路旁土</text><text x="282" y="372">杨柳木</text><text x="438" y="372">钗钏金</text><text x="594" y="372">沙中金</text>
+          </g>
+          <!-- 日主印记 -->
+          <rect x="478" y="100" width="18" height="18" fill="none" stroke="#9C3B2E" stroke-width=".9"/>
+          <text x="487" y="114" font-family="serif" font-size="11" fill="#9C3B2E" text-anchor="middle">日</text>
+
+          <!-- 五行条（线长表示计数，非色块） -->
+          <g class="desk-only" font-family="sans-serif" font-size="15" fill="#6B6459">
+            <text x="60" y="432">五行本气</text>
+            <g stroke="#6E5138" stroke-width="1.2" stroke-linecap="round">
+              <line x1="134" y1="428" x2="164" y2="428"/>
+              <line x1="196" y1="428" x2="226" y2="428"/>
+              <line x1="258" y1="428" x2="273" y2="428"/>
+              <line x1="320" y1="428" x2="350" y2="428"/>
+              <line x1="382" y1="428" x2="397" y2="428"/>
+            </g>
+            <g font-family="serif" font-size="15" fill="#4A443C">
+              <text x="134" y="448">木 1</text><text x="196" y="448">火 2</text><text x="258" y="448">土 1</text><text x="320" y="448">金 2</text><text x="382" y="448">水 2</text>
+            </g>
+            <circle cx="353" cy="428" r="2.6" fill="#9C3B2E"/>
+          </g>
+
+          <!-- 图例与编号 -->
+          <g class="desk-only" font-family="sans-serif" font-size="15" fill="#6B6459">
+            <line x1="60" y1="496" x2="80" y2="496" stroke="#C9A87B" stroke-width=".8"/>
+            <text x="86" y="500">干支</text>
+            <text x="140" y="500">· 藏干</text>
+            <rect x="196" y="489" width="12" height="12" fill="none" stroke="#9C3B2E" stroke-width=".8"/>
+            <text x="214" y="500">日主</text>
+            <text x="690" y="512" text-anchor="end">图版 021-A · 四柱 · 依《渊海子平》通行本</text>
+          </g>
+        </svg>
+      </div>
+      <div class="plate-cap">
+        <span>日主 辛金 · 生于午月 · 空亡 寅卯</span>
+        <span>图版 021-A</span>
+      </div>
+      <p class="micro muted mobile-only" style="margin:6px 0 0">年 庚午（路旁土）· 月 壬午（杨柳木）· 日 辛亥（钗钏金）· 时 乙未（沙中金）</p>
+    </section>
+
+    <!-- 右：注记 -->
+    <section class="notes">
+      <div class="card">
+        <h4>① 依据 <span>展开</span></h4>
+        <ul>
+          <li>历法：lunar-javascript v1.7.8（寿星天文历算法）</li>
+          <li>排盘：子平法通行本（年柱以立春、月柱以节气）</li>
+          <li>纳音 / 十神：通行表</li>
+        </ul>
+        <span class="pending">版本待校</span>
+      </div>
+      <div class="card">
+        <h4>② 换算 <span>6 步</span></h4>
+        <ol>
+          <li>公历 → 农历：六月十五 → 五月廿三</li>
+          <li>年柱：立春 02-04 10:14 后 → 庚午</li>
+          <li>月柱：芒种 06-06 06:46 后为午月 → 壬午</li>
+          <li>日柱：14:30 未跨界 → 辛亥</li>
+          <li>时柱：未时，辛日戊子起 → 乙未</li>
+          <li>五行 / 十神：以日主辛为基准</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h4>③ 边界 <span>5 条</span></h4>
+        <div class="bound">
+          未做真太阳时校正；23:00–23:59 按次日日柱；节气时刻可能存在 1 分钟级差异；五行只计干支本气；不提供任何吉凶断语。
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 结果区 -->
+  <section class="result" id="result">
+    <h2>排盘结果</h2>
+    <p class="micro muted">输入回显：公历 1990-06-15 14:30 · 男 · 未启用真太阳时</p>
+
+    <div class="grid8">
+      <div class="cell"><div class="k">年柱</div><div class="v">庚午<small>金火</small></div></div>
+      <div class="cell"><div class="k">月柱</div><div class="v">壬午<small>水火</small></div></div>
+      <div class="cell"><div class="k">日柱</div><div class="v">辛亥<small>金水</small></div></div>
+      <div class="cell"><div class="k">时柱</div><div class="v">乙未<small>木土</small></div></div>
+      <div class="cell"><div class="k">日主</div><div class="v">辛<small>阴金</small></div></div>
+      <div class="cell"><div class="k">空亡</div><div class="v">寅卯<small>旬空</small></div></div>
+      <div class="cell"><div class="k">节气</div><div class="v">芒种<small>第 9 日</small></div></div>
+      <div class="cell"><div class="k">农历</div><div class="v">五月廿三<small>非闰月</small></div></div>
+    </div>
+
+    <details class="more-fields">
+      <summary>展开全部 4 组（纳音 · 十神 · 藏干 · 五行）</summary>
+      <div class="body">
+        <div class="kv"><span class="k">纳音</span><span class="v">路旁土 / 杨柳木 / 钗钏金 / 沙中金</span></div>
+        <div class="kv"><span class="k">十神</span><span class="v">劫财 / 伤官 / 日主 / 偏财</span></div>
+        <div class="kv"><span class="k">藏干</span><span class="v">午：丁·己 ｜ 午：丁·己 ｜ 亥：壬·甲 ｜ 未：己·丁·乙</span></div>
+        <div class="kv"><span class="k">五行本气</span><span class="v">金 2 · 水 2 · 木 1 · 火 2 · 土 1（仅计本气，不含藏干权重）</span></div>
+      </div>
+    </details>
+
+    <p class="micro muted" style="margin-top:14px">五行统计只表示规则计数的结果，不代表强弱判断，也不构成任何现实结论。</p>
+    <p class="micro muted">计算于 2026-12-15 20:41 · 规则版本 1.0 · 结果可复算（刷新后用「填入示例」复原）</p>
+  </section>
+
+  <!-- 相关 -->
+  <section class="section" style="--space-section:64px">
+    <div class="section-head">
+      <span class="idx">叁</span>
+      <div class="txt"><h2>继续读</h2><p>结果之外，概念与边界更值得先看。</p></div>
+    </div>
+    <div class="rows">
+      <a class="row" href="home.html#knowledge">
+        <span class="no">壹</span>
+        <span><span class="t">立春分界：为什么年柱不看春节</span><span class="d">最常见的错误来源，边界里已点名。</span></span>
+        <span class="m">图例 · 历法</span>
+      </a>
+      <a class="row" href="legend-detail.html">
+        <span class="no">贰</span>
+        <span><span class="t">子时换日：23 点后的日柱该算哪天</span><span class="d">两派做法会得到完全不同的日柱。</span></span>
+        <span class="m">图例 · 历法</span>
+      </a>
+      <a class="row" href="tool-bazi.html">
+        <span class="no">叁</span>
+        <span><span class="t">宅向推生年</span><span class="d">从出生年份与坐向看宅命关系。</span></span>
+        <span class="m">居住 · 工具</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="foot-brand">观象</div>
+      <div class="foot-cols">
+        <div><b>站点</b><a href="home.html">观象</a><br><a href="tool-bazi.html">图志</a><br><a href="legend.html">图例</a></div>
+        <div><b>口径</b>命卦按公历年份<br>子时换日按 lunar 默认<br>五格按繁体常用字笔画</div>
+        <div><b>声明</b>本地计算，不上传输入<br>不提供付费咨询<br>不构成任何决策建议</div>
+      </div>
+      <div class="foot-meta">甲方向 · 高保真样片<br>结构说明见 spec/03-tool-bazi.md<br>不含业务逻辑</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
