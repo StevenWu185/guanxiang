@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>观象 v2 · 三个设计方向并排对比</title>
+<style>
+  :root{
+    --paper:#EFE8DA;
+    --paper-card:#F7F3EA;
+    --paper-plate:#FBF8F1;
+    --ink:#2B2723;
+    --ink-2:#4A443C;
+    --ink-3:#6B6459;
+    --wood:#6E5138;
+    --wood-light:#C9A87B;
+    --cinnabar:#9C3B2E;
+    --mist:#7C8C88;
+    --rule:#D8CEBB;
+    --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","Noto Serif SC",serif;
+    --sans:"PingFang SC","Source Han Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font:15px/1.85 var(--sans);
+    background-image:radial-gradient(circle at 18% 8%,rgba(255,255,255,.5),transparent 42%),
+                     radial-gradient(circle at 82% 92%,rgba(255,255,255,.35),transparent 46%);
+  }
+  .wrap{max-width:1320px;margin:0 auto;padding:56px 28px 96px}
+  a{color:var(--wood);text-decoration:none;border-bottom:1px solid rgba(110,81,56,.28)}
+  a:hover{border-bottom-color:var(--wood)}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.04em;margin:0}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--ink-3);text-transform:uppercase}
+
+  /* ---------- 页头 ---------- */
+  header.head{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;
+    padding-bottom:28px;border-bottom:1px solid var(--rule)}
+  header.head h1{font-size:40px;line-height:1.35;margin-top:10px}
+  header.head .sub{margin:10px 0 0;color:var(--ink-2);max-width:44em}
+  .seal{width:64px;height:64px;border:1.5px solid var(--cinnabar);color:var(--cinnabar);
+    display:grid;place-items:center;font-family:var(--serif);font-size:20px;line-height:1.05;
+    letter-spacing:.06em;padding:6px;text-align:center;border-radius:2px}
+
+  /* ---------- 结论条 ---------- */
+  .verdict{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;
+    margin:28px 0 0;padding:22px 24px;background:var(--paper-card);border:1px solid var(--rule);border-radius:2px}
+  .verdict .tag{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--cinnabar);
+    border:1px solid var(--cinnabar);padding:4px 10px;white-space:nowrap;border-radius:2px}
+  .verdict p{margin:0;color:var(--ink-2)}
+  .verdict strong{color:var(--ink);font-weight:600}
+
+  /* ---------- 三栏 ---------- */
+  .columns{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px;align-items:start}
+  .col{background:var(--paper-card);border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+  .col.is-pick{border-color:var(--wood);box-shadow:0 0 0 1px rgba(110,81,56,.18)}
+  .col-head{padding:22px 22px 16px;border-bottom:1px solid var(--rule);position:relative}
+  .col-head .no{position:absolute;right:18px;top:14px;font-family:var(--serif);font-size:34px;color:var(--rule)}
+  .col-head h2{font-size:24px}
+  .col-head .oneline{margin:8px 0 0;font-family:var(--serif);font-size:14px;color:var(--wood);letter-spacing:.06em}
+  .pick-badge{display:inline-block;margin-top:10px;font-size:11px;letter-spacing:.18em;
+    color:var(--paper-card);background:var(--cinnabar);padding:2px 8px;border-radius:2px}
+  .col-body{padding:20px 22px 26px}
+  .label{font-size:11px;letter-spacing:.22em;color:var(--ink-3);margin:22px 0 10px}
+  .label:first-child{margin-top:0}
+
+  /* ---------- 微缩样片 ---------- */
+  .mock{position:relative;background:var(--paper-plate);border:1px solid var(--rule);border-radius:2px;
+    overflow:hidden;height:214px;font-size:7.5px;line-height:1.5;color:var(--ink-2)}
+  .mock.tool{height:180px}
+  .mock .nav{display:flex;gap:8px;align-items:center;padding:6px 9px;border-bottom:1px solid var(--rule);font-size:6.5px;color:var(--ink-3)}
+  .mock .nav b{font-family:var(--serif);font-size:8.5px;color:var(--ink);letter-spacing:.12em;font-weight:500}
+  .mock .nav .right{margin-left:auto;display:flex;gap:6px}
+  .mock .nav i{width:3px;height:3px;background:var(--cinnabar);border-radius:50%;display:inline-block}
+
+  /* A 首屏 */
+  .a-hero{display:grid;grid-template-columns:1.25fr .95fr;gap:8px;padding:10px}
+  .plate{position:relative;background:var(--paper-plate);border:1px solid var(--wood-light);border-radius:1px;height:112px;overflow:hidden}
+  .plate svg{display:block;width:100%;height:100%}
+  .a-data{display:flex;flex-direction:column;gap:4px}
+  .a-data .line{display:flex;justify-content:space-between;border-bottom:1px dotted var(--rule);padding-bottom:2px}
+  .a-data .line b{font-family:var(--serif);font-weight:500;color:var(--ink)}
+  .a-data .claim{font-family:var(--serif);font-size:8px;color:var(--ink);margin-top:3px;line-height:1.7}
+  .mini-btn{margin-top:auto;background:var(--ink);color:var(--paper-plate);text-align:center;padding:4px 0;font-size:6.5px;letter-spacing:.16em}
+  .a-rows{padding:0 10px 10px}
+  .a-row{display:flex;align-items:center;gap:6px;border-top:1px solid var(--rule);padding:3.5px 0}
+  .a-row .idx{font-family:var(--serif);color:var(--cinnabar);font-size:7px;width:10px}
+  .a-row .chip{width:16px;height:11px;border:1px solid var(--wood-light);background:var(--paper-plate)}
+  .a-row .t{font-family:var(--serif);font-size:7.5px;color:var(--ink)}
+  .a-row .s{margin-left:auto;color:var(--ink-3);font-size:6px}
+
+  /* B 首屏 */
+  .b-hero{display:grid;grid-template-columns:.85fr 1.15fr;gap:8px;padding:10px}
+  .b-date{text-align:center;border-right:1px solid var(--rule);padding-right:6px}
+  .b-date .num{font-family:var(--serif);font-size:46px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .b-date .lun{font-family:var(--serif);font-size:7px;color:var(--ink-3);margin-top:4px;letter-spacing:.1em}
+  .b-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+  .b-cell{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:3px 4px;font-size:6px;color:var(--ink-3)}
+  .b-cell b{display:block;font-family:var(--serif);font-size:7px;color:var(--ink);font-weight:500}
+  .b-yiji{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);margin:0 10px 10px}
+  .b-yiji div{padding:5px 6px;font-size:6px;color:var(--ink-2);border-right:1px solid var(--rule)}
+  .b-yiji div:last-child{border-right:0}
+  .b-yiji em{font-family:var(--serif);font-style:normal;font-size:8px;color:var(--cinnabar);margin-right:4px}
+  .b-yiji .ji em{color:var(--ink-3)}
+
+  /* C 首屏 */
+  .c-hero{display:grid;grid-template-columns:1.3fr .8fr;gap:10px;padding:12px}
+  .c-frame{background:#E8DCC6;padding:5px;height:120px}
+  .c-inner{background:var(--paper-plate);height:100%;position:relative;overflow:hidden}
+  .c-inner svg{display:block;width:100%;height:100%}
+  .c-text{display:flex;gap:6px;align-items:flex-start}
+  .c-title{writing-mode:vertical-rl;font-family:var(--serif);font-size:10px;letter-spacing:.24em;color:var(--ink);line-height:1.6}
+  .c-copy{font-size:6px;color:var(--ink-3);line-height:1.7}
+
+  /* 工具页微缩 */
+  .tool-grid{display:grid;grid-template-columns:.8fr 1.5fr .8fr;gap:6px;padding:8px}
+  .t-box{border:1px solid var(--rule);background:var(--paper-plate);padding:5px;min-height:76px}
+  .t-box .h{font-family:var(--serif);font-size:7px;color:var(--ink);margin-bottom:3px;letter-spacing:.08em}
+  .t-line{height:6px;border-bottom:1px dotted var(--rule);margin-bottom:3px}
+  .t-note{border-bottom:1px dotted var(--rule);padding-bottom:2px;margin-bottom:3px;font-size:6px;color:var(--ink-3)}
+  .t-note b{color:var(--cinnabar);font-weight:500;font-size:6px}
+  .t-table{padding:0 8px 8px}
+  .t-tr{display:flex;justify-content:space-between;font-size:6px;padding:2.5px 0;border-top:1px solid var(--rule);color:var(--ink-2)}
+  .t-tr span:last-child{color:var(--ink-3)}
+  .t-narrow{padding:8px}
+  .t-caption{font-size:6px;color:var(--ink-3);line-height:1.7;border-left:1px solid var(--wood-light);padding-left:5px;margin:5px 0}
+
+  /* ---------- 色板 ---------- */
+  .swatches{display:flex;gap:0;height:26px;border:1px solid var(--rule)}
+  .swatches i{flex:1}
+  .sw-note{display:flex;justify-content:space-between;font-size:10px;color:var(--ink-3);margin-top:5px;font-variant-numeric:tabular-nums}
+
+  /* ---------- 参数表 ---------- */
+  table.param{width:100%;border-collapse:collapse;font-size:11.5px}
+  table.param th,table.param td{text-align:left;padding:5px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+  table.param th{color:var(--ink-3);font-weight:400;width:34%;letter-spacing:.06em}
+  table.param td{color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+  ul.pros,ul.cons{margin:0;padding-left:0;list-style:none;font-size:11.5px;color:var(--ink-2)}
+  ul.pros li,ul.cons li{position:relative;padding:3px 0 3px 14px;border-bottom:1px dotted var(--rule)}
+  ul.pros li::before{content:"＋";position:absolute;left:0;color:var(--wood);font-size:10px}
+  ul.cons li::before{content:"−";position:absolute;left:0;color:var(--cinnabar);font-size:10px}
+
+  .bars{margin-top:4px}
+  .bar{display:grid;grid-template-columns:64px 1fr 26px;gap:8px;align-items:center;font-size:10.5px;color:var(--ink-3);padding:2.5px 0}
+  .bar .track{height:3px;background:rgba(110,81,56,.14);position:relative}
+  .bar .fill{position:absolute;inset:0 auto 0 0;background:var(--wood)}
+  .bar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+
+  /* ---------- 对比表 ---------- */
+  section.compare{margin-top:56px}
+  section.compare h2{font-size:28px;margin-bottom:6px}
+  .rulehead{height:1px;background:var(--rule);margin:18px 0 0}
+  table.matrix{width:100%;border-collapse:collapse;margin-top:18px;font-size:13px;background:var(--paper-card)}
+  table.matrix th,table.matrix td{padding:11px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+  table.matrix thead th{font-family:var(--serif);font-weight:500;font-size:14px;background:rgba(110,81,56,.06);color:var(--ink)}
+  table.matrix tbody th{font-weight:400;color:var(--ink-3);width:22%;letter-spacing:.04em}
+  table.matrix td b{font-weight:600;color:var(--wood)}
+  table.matrix .best{background:rgba(156,59,46,.05)}
+
+  /* ---------- 证据条 ---------- */
+  section.evidence{margin-top:56px}
+  .ev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  .ev{background:var(--paper-card);border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+  .ev img{display:block;width:100%;height:120px;object-fit:cover;object-position:top center;border-bottom:1px solid var(--rule)}
+  .ev figcaption{padding:9px 11px;font-size:11px;color:var(--ink-3);line-height:1.6}
+  .ev figcaption b{display:block;font-family:var(--serif);font-size:12.5px;color:var(--ink);font-weight:500;letter-spacing:.04em}
+
+  footer.foot{margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;align-items:flex-end;gap:32px;font-size:12px;color:var(--ink-3)}
+  footer.foot .vertical{writing-mode:vertical-rl;font-family:var(--serif);letter-spacing:.3em;
+    color:var(--wood);font-size:13px;max-height:96px;flex:0 0 auto;order:2}
+  footer.foot .vertical::after{content:"";display:block;width:8px;height:8px;margin:10px auto 0;
+    background:var(--cinnabar);opacity:.9}
+  footer.foot .sign{order:3;text-align:right;white-space:nowrap}
+  footer.foot .main{order:1;flex:1 1 auto}
+
+  /* ---------- 常驻动效（本页也在示范） ---------- */
+  @keyframes drift{0%{transform:translate3d(-1.2%,0,0)}50%{transform:translate3d(1.2%,0,0)}100%{transform:translate3d(-1.2%,0,0)}}
+  @keyframes breathe{0%,100%{opacity:.86}50%{opacity:1}}
+  .mist{position:fixed;inset:-10% -10% auto -10%;height:70vh;pointer-events:none;z-index:0;
+    background:radial-gradient(ellipse at 30% 40%,rgba(124,140,136,.10),transparent 62%),
+               radial-gradient(ellipse at 70% 20%,rgba(124,140,136,.08),transparent 60%);
+    animation:drift 24s ease-in-out infinite}
+  .wrap{position:relative;z-index:1}
+  .seal,.pick-badge{animation:breathe 4.2s ease-in-out infinite}
+
+  @media (max-width:1100px){
+    .columns{grid-template-columns:1fr}
+    .ev-grid{grid-template-columns:repeat(2,1fr)}
+    header.head{grid-template-columns:1fr}
+    .seal{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .mist,.seal,.pick-badge{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="mist" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <header class="head">
+    <div>
+      <div class="kicker">观象 v2 · Design Direction Review</div>
+      <h1>三个设计方向并排对比</h1>
+      <p class="sub">基于 11 个真实站点、14 张页面证据的调研（见 <a href="research.md">research.md</a>）与对旧站／阶段 0 的复盘（见 <a href="retrospective.md">retrospective.md</a>）。三个方向都以"器物先行"为前提，区别只在<b>器物是什么</b>。</p>
+    </div>
+    <div class="seal">观象<br>图志</div>
+  </header>
+
+  <div class="verdict">
+    <span class="tag">推荐 A</span>
+    <p><strong>堪舆图志</strong>：第一屏就给出一个可读、可点的专业物（宅向图版），术语有固定容器（注记栏 + 图例库），密度回来了但不乱；同时接住旧站唯一资产（计算规则与分类骨架）。B 的"今日条"并入 A 的首屏右栏，C 的"册页排版"并入 A 的知识页——<strong>是分工，不是折中</strong>。</p>
+  </div>
+
+  <div class="columns">
+
+    <!-- ================= A ================= -->
+    <article class="col is-pick">
+      <div class="col-head">
+        <span class="no">甲</span>
+        <h2>堪舆图志</h2>
+        <p class="oneline">图纸即界面</p>
+        <span class="pick-badge">推荐</span>
+      </div>
+      <div class="col-body">
+
+        <div class="label">首页 · 第 1 屏</div>
+        <div class="mock">
+          <div class="nav"><b>观象</b><span>图志</span><span>图说</span><span>图例</span><span>方法</span><span class="right"><i></i>今日 丙午·庚子·癸亥</span></div>
+          <div class="a-hero">
+            <div class="plate">
+              <svg viewBox="0 0 240 112" aria-hidden="true">
+                <rect x="8" y="6" width="224" height="100" fill="none" stroke="#D8CEBB" stroke-width=".6"/>
+                <circle cx="120" cy="56" r="42" fill="none" stroke="#6E5138" stroke-width=".7"/>
+                <circle cx="120" cy="56" r="30" fill="none" stroke="#C9A87B" stroke-width=".6"/>
+                <circle cx="120" cy="56" r="17" fill="none" stroke="#6E5138" stroke-width=".7"/>
+                <g stroke="#6E5138" stroke-width=".5">
+                  <line x1="120" y1="14" x2="120" y2="24"/><line x1="120" y1="88" x2="120" y2="98"/>
+                  <line x1="78" y1="56" x2="88" y2="56"/><line x1="152" y1="56" x2="162" y2="56"/>
+                  <line x1="90" y1="26" x2="96" y2="32"/><line x1="144" y1="80" x2="150" y2="86"/>
+                  <line x1="150" y1="26" x2="144" y2="32"/><line x1="96" y1="80" x2="90" y2="86"/>
+                </g>
+                <path d="M120 56 L120 22" stroke="#9C3B2E" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="120" cy="56" r="2.6" fill="#9C3B2E"/>
+                <text x="124" y="24" font-size="5" fill="#6B6459" font-family="serif">子 · 北</text>
+                <text x="164" y="58" font-size="5" fill="#6B6459" font-family="serif">卯</text>
+                <text x="120" y="104" font-size="5" fill="#6B6459" font-family="serif" text-anchor="middle">图版 002-A · 八宅</text>
+              </svg>
+            </div>
+            <div class="a-data">
+              <div class="line"><span>节气</span><b>大雪 · 第 8 日</b></div>
+              <div class="line"><span>日干支</span><b>癸亥</b></div>
+              <div class="line"><span>宜</span><b style="color:#9C3B2E">入宅 · 安床</b></div>
+              <div class="claim">风水不是判词，<br>是一张可以核对的图。</div>
+              <div class="mini-btn">开始定向</div>
+            </div>
+          </div>
+          <div class="a-rows">
+            <div class="a-row"><span class="idx">壹</span><span class="chip"></span><span class="t">宅向推生年</span><span class="s">坐向 + 生年 → 宅卦 / 命卦</span></div>
+            <div class="a-row"><span class="idx">贰</span><span class="chip"></span><span class="t">四柱八字</span><span class="s">时间 → 干支 → 五行</span></div>
+            <div class="a-row"><span class="idx">叁</span><span class="chip"></span><span class="t">姓名五格</span><span class="s">用字 → 笔画 → 五格</span></div>
+          </div>
+        </div>
+
+        <div class="label">工具页 · 三栏</div>
+        <div class="mock tool">
+          <div class="nav"><b>宅向推生年</b><span class="right">图志 / 居住</span></div>
+          <div class="tool-grid">
+            <div class="t-box">
+              <div class="h">输入</div>
+              <div class="t-line"></div><div class="t-line"></div><div class="t-line"></div>
+              <div style="background:#2B2723;color:#FBF8F1;text-align:center;font-size:6px;padding:2px 0;letter-spacing:.1em">开始定向</div>
+            </div>
+            <div class="t-box" style="padding:0;position:relative">
+              <svg viewBox="0 0 130 76" aria-hidden="true" style="display:block;width:100%;height:100%">
+                <rect x="1" y="1" width="128" height="74" fill="none" stroke="#C9A87B" stroke-width=".6"/>
+                <g stroke="#C9A87B" stroke-width=".45" fill="none">
+                  <line x1="43" y1="4" x2="43" y2="72"/><line x1="86" y1="4" x2="86" y2="72"/>
+                  <line x1="4" y1="25" x2="126" y2="25"/><line x1="4" y1="50" x2="126" y2="50"/>
+                </g>
+                <circle cx="107" cy="18" r="2.4" fill="#9C3B2E"/>
+                <circle cx="107" cy="62" r="2.4" fill="#9C3B2E"/>
+                <circle cx="22" cy="62" r="2.4" fill="#9C3B2E"/>
+                <g stroke="#8A8274" stroke-width=".4" stroke-dasharray="2 2" fill="none">
+                  <circle cx="65" cy="38" r="12"/>
+                </g>
+                <text x="6" y="71" font-size="4.5" fill="#6B6459" font-family="serif">图例：● 吉位 ○ 需议</text>
+              </svg>
+            </div>
+            <div class="t-box">
+              <div class="h">注记</div>
+              <div class="t-note"><b>① 依据</b> 八宅（通行本）</div>
+              <div class="t-note"><b>② 换算</b> 4 步</div>
+              <div class="t-note"><b>③ 边界</b> 2 条</div>
+            </div>
+          </div>
+          <div class="t-table">
+            <div class="t-tr"><span>宅卦</span><span>东四宅 · 坎</span></div>
+            <div class="t-tr"><span>命卦</span><span>震</span></div>
+            <div class="t-tr"><span>生气 / 天医</span><span>东南 / 正南</span></div>
+          </div>
+        </div>
+
+        <div class="label">色彩配额</div>
+        <div class="swatches">
+          <i style="background:#F7F3EA;flex:60"></i><i style="background:#FBF8F1;flex:15"></i>
+          <i style="background:#2B2723;flex:15"></i><i style="background:#6E5138;flex:8"></i>
+          <i style="background:#9C3B2E;flex:4"></i>
+        </div>
+        <div class="sw-note"><span>纸 60 / 图纸纸 15 / 墨 15</span><span>木 8 / 朱砂 ≤4</span></div>
+
+        <div class="label">参数</div>
+        <table class="param">
+          <tr><th>字体</th><td>宋 500（40 / 26 / 18）；黑 300 正文 16·1.95</td></tr>
+          <tr><th>图版</th><td>1200×900 · 线 1.6≈1.2px · 占幅 45–60%</td></tr>
+          <tr><th>常驻动效</th><td>雾 22s·2.5% ／ 游光 8s ／ 朱针 6s·±3°</td></tr>
+          <tr><th>卡片</th><td>图版 9s 1→1.04；朱点 3.6s 呼吸</td></tr>
+        </table>
+
+        <div class="label">优点 / 风险</div>
+        <ul class="pros">
+          <li>专业感最强：一眼不像模板</li>
+          <li>接住旧站规则与分类骨架</li>
+          <li>纯 SVG + CSS，无需 3D</li>
+          <li>图例库＝无人做的差异点</li>
+        </ul>
+        <ul class="cons">
+          <li>图版绘制量大（5 交互 + 9 静态）</li>
+          <li>图画错＝专业崩塌，须校图</li>
+        </ul>
+
+        <div class="label">评分</div>
+        <div class="bars">
+          <div class="bar"><span>专业感</span><span class="track"><i class="fill" style="width:100%"></i></span><span class="val">5.0</span></div>
+          <div class="bar"><span>审美契合</span><span class="track"><i class="fill" style="width:80%"></i></span><span class="val">4.0</span></div>
+          <div class="bar"><span>信息密度</span><span class="track"><i class="fill" style="width:80%"></i></span><span class="val">4.0</span></div>
+          <div class="bar"><span>实现成本</span><span class="track"><i class="fill" style="width:60%"></i></span><span class="val">3.0</span></div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- ================= B ================= -->
+    <article class="col">
+      <div class="col-head">
+        <span class="no">乙</span>
+        <h2>日课</h2>
+        <p class="oneline">历书即入口</p>
+      </div>
+      <div class="col-body">
+
+        <div class="label">首页 · 第 1 屏</div>
+        <div class="mock">
+          <div class="nav"><b>观象</b><span>今日</span><span>择日</span><span>图志</span><span>图说</span><span class="right">2026/12/15</span></div>
+          <div class="b-hero">
+            <div class="b-date">
+              <div class="num">15</div>
+              <div class="lun">冬月 · 初七</div>
+              <div class="lun" style="color:#9C3B2E">大雪 第 8 日</div>
+            </div>
+            <div class="b-grid">
+              <div class="b-cell">年干支<b>丙午</b></div>
+              <div class="b-cell">月干支<b>庚子</b></div>
+              <div class="b-cell">日干支<b>癸亥</b></div>
+              <div class="b-cell">日五行<b>大海水</b></div>
+              <div class="b-cell">纳音<b>大海水</b></div>
+              <div class="b-cell">值神<b>天牢</b></div>
+              <div class="b-cell">星宿<b>壁</b></div>
+              <div class="b-cell">冲煞<b>冲蛇</b></div>
+              <div class="b-cell">六曜<b>先胜</b></div>
+            </div>
+          </div>
+          <div class="b-yiji">
+            <div><em>宜</em>沐浴 经络 入宅 安床 开市</div>
+            <div class="ji"><em>忌</em>嫁娶 破土 开仓 出货</div>
+          </div>
+        </div>
+
+        <div class="label">工具页 · 表格</div>
+        <div class="mock tool">
+          <div class="nav"><b>择日</b><span class="right">未来 30 天</span></div>
+          <div class="t-table" style="padding-top:6px">
+            <div class="t-tr"><span>12-18 戊辰</span><span>宜：入宅 · 安床</span></div>
+            <div class="t-tr"><span>12-21 辛未</span><span>宜：动土 · 修造</span></div>
+            <div class="t-tr"><span>12-24 甲戌</span><span>宜：开市 · 交易</span></div>
+            <div class="t-tr"><span>12-27 丁丑</span><span>宜：嫁娶 · 纳采</span></div>
+            <div class="t-tr"><span>展开全部 27 项</span><span>＋</span></div>
+          </div>
+          <div class="t-narrow" style="padding-top:0">
+            <div class="t-caption">依据：历法库 v1.x（本地计算）· 宜忌通行本 · 各版本有差异</div>
+          </div>
+        </div>
+
+        <div class="label">色彩配额</div>
+        <div class="swatches">
+          <i style="background:#FBF8F1;flex:65"></i><i style="background:#2B2723;flex:20"></i>
+          <i style="background:#6E5138;flex:8"></i><i style="background:#C9A87B;flex:2"></i>
+          <i style="background:#9C3B2E;flex:5"></i>
+        </div>
+        <div class="sw-note"><span>纸 65 / 墨 20 / 木 8</span><span>界格 2 / 朱砂 ≤5</span></div>
+
+        <div class="label">参数</div>
+        <table class="param">
+          <tr><th>字体</th><td>宋 500 标题 36 / 26；日期 96 tabular</td></tr>
+          <tr><th>图版</th><td>600×400 配图，占屏 ≤20%</td></tr>
+          <tr><th>常驻动效</th><td>雾 26s·2% ／ 游光 10s ／ 时辰朱点 3.6s</td></tr>
+          <tr><th>一次性</th><td>翻日 600ms 卷轴（clip-path）</td></tr>
+        </table>
+
+        <div class="label">优点 / 风险</div>
+        <ul class="pros">
+          <li>字段密度最高，最"专业"</li>
+          <li>本地历法已具备，实现最稳</li>
+          <li>每日更新带来回访</li>
+        </ul>
+        <ul class="cons">
+          <li>风水叙事被黄历盖过</li>
+          <li>易滑向 bmcx 式表格堆</li>
+          <li>意境最弱，与云气审美张力大</li>
+        </ul>
+
+        <div class="label">评分</div>
+        <div class="bars">
+          <div class="bar"><span>专业感</span><span class="track"><i class="fill" style="width:100%"></i></span><span class="val">5.0</span></div>
+          <div class="bar"><span>审美契合</span><span class="track"><i class="fill" style="width:60%"></i></span><span class="val">3.0</span></div>
+          <div class="bar"><span>信息密度</span><span class="track"><i class="fill" style="width:100%"></i></span><span class="val">5.0</span></div>
+          <div class="bar"><span>实现成本</span><span class="track"><i class="fill" style="width:80%"></i></span><span class="val">4.0</span></div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- ================= C ================= -->
+    <article class="col">
+      <div class="col-head">
+        <span class="no">丙</span>
+        <h2>山居册页</h2>
+        <p class="oneline">册页即产品</p>
+      </div>
+      <div class="col-body">
+
+        <div class="label">首页 · 第 1 屏</div>
+        <div class="mock">
+          <div class="nav"><b>观象</b><span>册页</span><span>舆图</span><span>附录</span><span>方法</span><span class="right">壹 – 拾贰</span></div>
+          <div class="c-hero">
+            <div class="c-frame">
+              <div class="c-inner">
+                <svg viewBox="0 0 160 96" aria-hidden="true">
+                  <rect width="160" height="96" fill="#FBF8F1"/>
+                  <g stroke="#6E5138" stroke-width=".55" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- 后山 -->
+                    <path d="M72 70 L86 50 L96 60 L108 42 L122 62 L132 54 L146 70"/>
+                    <!-- 前山主峰 -->
+                    <path d="M8 70 L24 48 L32 56 L44 34 L54 50 L62 44 L72 70"/>
+                    <!-- 山脊细线 -->
+                    <path d="M44 34 L40 48 M24 48 L28 56"/>
+                  </g>
+                  <!-- 亭 -->
+                  <g stroke="#6E5138" stroke-width=".5" fill="none" stroke-linejoin="round">
+                    <path d="M31 66 L31 60 M28.5 60 L33.5 57.5 L38.5 60 Z"/>
+                    <path d="M26 66 L44 66"/>
+                  </g>
+                  <!-- 水纹 -->
+                  <g stroke="#C9A87B" stroke-width=".45" fill="none" stroke-linecap="round">
+                    <path d="M10 76 C22 74 34 77 46 75"/>
+                    <path d="M52 80 C68 78 84 81 100 79"/>
+                    <path d="M106 76 C120 74 134 77 150 75"/>
+                  </g>
+                  <!-- 云气（极淡，非墨团） -->
+                  <g stroke="#C9A87B" stroke-width=".35" fill="none" stroke-dasharray="4 4" opacity=".8">
+                    <path d="M16 62 C46 56 78 60 150 50"/>
+                  </g>
+                  <circle cx="128" cy="28" r="2.1" fill="#9C3B2E"/>
+                  <text x="8" y="92" font-size="4.6" fill="#6B6459" font-family="serif">图版 011 · 山居 · 线描</text>
+                </svg>
+              </div>
+            </div>
+            <div class="c-text">
+              <div class="c-title">气與形</div>
+              <div class="c-copy">
+                <div style="font-family:serif;font-size:7.5px;color:#2B2723;margin-bottom:4px">山居册页 · 第三</div>
+                先看形势，再论方位。<br>山水之间，气有聚散。
+                <div style="margin-top:6px;border:1px solid #C9A87B;display:inline-block;padding:2px 6px;font-size:6px">开卷</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="label">工具页 · 说明优先</div>
+        <div class="mock tool">
+          <div class="nav"><b>宅向推生年</b><span class="right">附录</span></div>
+          <div class="t-narrow">
+            <div class="t-caption">先读规则：朝向以采光面为准，八宅两派口径不同，本站采用……（约 300 字）</div>
+            <div class="t-line" style="width:60%"></div>
+            <div class="t-line" style="width:48%"></div>
+            <div class="t-line" style="width:52%;margin-bottom:6px"></div>
+            <div class="t-tr"><span>计算链（折叠）</span><span>＋</span></div>
+            <div class="t-tr"><span>参考与流派</span><span>＋</span></div>
+          </div>
+        </div>
+
+        <div class="label">色彩配额</div>
+        <div class="swatches">
+          <i style="background:#F7F3EA;flex:62"></i><i style="background:#E8DCC6;flex:14"></i>
+          <i style="background:#2B2723;flex:18"></i><i style="background:#A97F52;flex:4"></i>
+          <i style="background:#9C3B2E;flex:2"></i>
+        </div>
+        <div class="sw-note"><span>纸 62 / 绫边 14 / 墨 18</span><span>木 4 / 朱砂 ≤2</span></div>
+
+        <div class="label">参数</div>
+        <table class="param">
+          <tr><th>字体</th><td>宋 400/500；H1 46·1.35；正文 17·2.0</td></tr>
+          <tr><th>图版</th><td>1400×1000，占屏 55–65%，绫边 24px</td></tr>
+          <tr><th>常驻动效</th><td>雾 30s·3% ／ 游光 12s ／ 题签浮 2px</td></tr>
+          <tr><th>卡片</th><td>图版 12s 1→1.03</td></tr>
+        </table>
+
+        <div class="label">优点 / 风险</div>
+        <ul class="pros">
+          <li>审美最贴"东方留白"</li>
+          <li>阅读与 SEO 最好</li>
+          <li>实现最轻</li>
+        </ul>
+        <ul class="cons">
+          <li>正是已被否决的"文化站模板"</li>
+          <li>工具降级为附录，主张消失</li>
+          <li>12 篇撑不起，容易空</li>
+        </ul>
+
+        <div class="label">评分</div>
+        <div class="bars">
+          <div class="bar"><span>专业感</span><span class="track"><i class="fill" style="width:40%"></i></span><span class="val">2.0</span></div>
+          <div class="bar"><span>审美契合</span><span class="track"><i class="fill" style="width:100%"></i></span><span class="val">5.0</span></div>
+          <div class="bar"><span>信息密度</span><span class="track"><i class="fill" style="width:40%"></i></span><span class="val">2.0</span></div>
+          <div class="bar"><span>实现成本</span><span class="track"><i class="fill" style="width:100%"></i></span><span class="val">5.0</span></div>
+        </div>
+
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ================= 对比矩阵 ================= -->
+  <section class="compare">
+    <h2>逐项对比</h2>
+    <div class="rulehead"></div>
+    <table class="matrix">
+      <thead>
+        <tr><th>维度</th><th>甲 · 堪舆图志</th><th>乙 · 日课</th><th>丙 · 山居册页</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>首屏主器物</th><td class="best">可读可点的宅向图版</td><td>今日课字段网格 + 宜忌</td><td>一张大图版</td></tr>
+        <tr><th>3 秒内是否"懂行"</th><td class="best"><b>能</b>：图上有刻度、方位、编号</td><td><b>能</b>：字段齐全</td><td><b>不能</b>：只有意境</td></tr>
+        <tr><th>点进工具能否核对</th><td class="best">能：图上注记 + 换算链</td><td>能：字段表 + 依据</td><td>弱：先读 300 字</td></tr>
+        <tr><th>三个月后素材不够</th><td class="best">不会垮：图例库与字段可生长</td><td>不会：历法自动</td><td>会垮：内容断供即空</td></tr>
+        <tr><th>与旧站资产接续</th><td class="best"><b>5</b>（规则/分类/图版语言全接住）</td><td>4</td><td>2</td></tr>
+        <tr><th>与"拒绝抽象水墨"契合</th><td class="best"><b>5</b>（全是线描图纸）</td><td>5</td><td>3（易滑向水墨意境）</td></tr>
+        <tr><th>实现成本（低＝好）</th><td>3</td><td class="best">4</td><td class="best">5</td></tr>
+        <tr><th>差异化（对手是否在做）</th><td class="best"><b>5</b>：无人做</td><td>3：黄历站很多</td><td>2：文化站很多</td></tr>
+        <tr><th>结论</th><td class="best"><b>推荐</b>，并吸收乙的今日条、丙的册页排版</td><td>可并入甲，不单独立项</td><td>不建议（重复上次错误）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= 证据 ================= -->
+  <section class="evidence">
+    <h2>这些判断依据的真实样本</h2>
+    <div class="rulehead"></div>
+    <div class="ev-grid">
+      <figure class="ev">
+        <img src="evidence/thumbs/05-buyiju-huangli.jpg" alt="卜易居老黄历：日期大数字、宜忌两栏、吉神凶煞双列、十二时辰">
+        <figcaption><b>日期→宜忌→时辰</b>黄历类的专业骨架 · 卜易居（证据 05）</figcaption>
+      </figure>
+      <figure class="ev">
+        <img src="evidence/thumbs/12-dpm-digicol.jpg" alt="故宫数字文物库：左侧分类树与年代树双轴筛选、右侧瀑布流、文物编号">
+        <figcaption><b>双轴筛选 + 编号</b>知识页范式 · 故宫数字文物库（证据 12）</figcaption>
+      </figure>
+      <figure class="ev">
+        <img src="evidence/thumbs/10-dpm.jpg" alt="故宫博物院：竖排日期卡、极细金线、红底标题条">
+        <figcaption><b>竖排日期卡 + 细线</b>东方机构的识别符号 · 故宫（证据 10）</figcaption>
+      </figure>
+      <figure class="ev">
+        <img src="evidence/thumbs/04-buyiju-portal.jpg" alt="卜易居门户：16 项顶级导航、密集链接墙、顶部免责声明">
+        <figcaption><b>反面样本</b>工具够全但版式杂乱 · 卜易居门户（证据 04）</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="main">
+      <p style="margin:0">配套文件：<a href="research.md">research.md</a>（11 站调研）· <a href="retrospective.md">retrospective.md</a>（复盘）· <a href="directions.md">directions.md</a>（三方向全文）· <a href="evidence/">evidence/</a>（14 张截图）</p>
+      <p style="margin:8px 0 0">本页为设计对比样片，不含任何业务逻辑；截图证据拍摄于 2026-12-15。</p>
+    </div>
+    <div class="sign">甲 / 乙 / 丙 · 待拍板</div>
+    <div class="vertical">观象 · 观其象而玩其辞</div>
+  </footer>
+
+</div>
+</body>
+</html>
