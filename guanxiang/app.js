@@ -139,13 +139,14 @@ function buildHashWithQuery(routeName, id, queryObj) {
 
 function toolCard(tool) {
   const no = PLATE_ORDER.indexOf(tool.id) + 1;
-  return `<a class="card" href="#/tool/${tool.id}">
-    <span class="card-media">${toolImage(tool)}<span class="plate-label">${CN_INDEX[no] || ""}</span></span>
+  const isReal = REAL_TOOL_IDS.has(tool.id);
+  return `<a class="card${isReal ? " card-real" : ""}" href="#/tool/${tool.id}">
+    <span class="card-media">${toolImage(tool)}<span class="plate-label">${CN_INDEX[no] || ""}</span><span class="card-badge${isReal ? " is-real" : ""}">${isReal ? "本地计算" : "交互样张"}</span></span>
     <span class="card-body">
-      <span class="card-kicker">${TOOL_CATEGORIES[tool.category].name} · ${tool.method}${REAL_TOOL_IDS.has(tool.id) ? " · 可计算" : " · 样张"}</span>
+      <span class="card-kicker">${TOOL_CATEGORIES[tool.category].name} · ${tool.method}</span>
       <span class="card-title">${tool.name}</span>
       <span class="card-text">${tool.summary}</span>
-      <span class="card-foot">进入工具</span>
+      <span class="card-foot">${isReal ? "开始计算" : "查看样张"}</span>
     </span>
   </a>`;
 }
@@ -162,12 +163,12 @@ function articleRow(article, index) {
   </a>`;
 }
 
-function knowledgeSection() {
+function knowledgeSection(startIndex = 1) {
   const feature = articleById("k-qi");
   const rest = FEATURED_ARTICLES.slice(1).map(articleById).filter(Boolean);
   return `<section class="section" id="knowledge">
     <div class="section-head">
-      <span class="section-index">壹</span>
+      <span class="section-index">${CN_INDEX[startIndex] || ""}</span>
       <div><h2>风水入门指南</h2><p>先读懂概念与边界，再决定要不要用工具。</p></div>
       <a class="head-link" href="#/knowledge">查看全部 12 篇</a>
     </div>
@@ -184,40 +185,115 @@ function knowledgeSection() {
   </section>`;
 }
 
-function toolsSection(startIndex = 2) {
-  return TOOL_GROUPS.map((group, i) => `<section class="section">
+/* 首页第一批：三项可计算工具，独立成段，不与样张混排 */
+const REAL_TOOL_ORDER = ["bazi", "zhaixiang", "xingming"];
+const REAL_TOOL_BLURB = {
+  bazi: "出生年月日时 → 干支换算 → 四柱与五行分布。",
+  zhaixiang: "住宅坐向 + 出生年份 → 宅卦与命卦 → 八方位吉凶。",
+  xingming: "姓名用字 → 康熙笔画 → 五格数理与三才配置。"
+};
+
+function realToolsSection(startIndex = 1) {
+  const items = REAL_TOOL_ORDER.map(toolById).filter(Boolean);
+  return `<section class="section calc-section" id="calculable">
     <div class="section-head">
-      <span class="section-index">${CN_INDEX[startIndex + i] || ""}</span>
-      <div><h2>${group.name}</h2><p>${group.text}</p></div>
+      <span class="section-index">${CN_INDEX[startIndex] || ""}</span>
+      <div><h2>三项可本地计算</h2><p>结果不是一句话，而是一张换算表、一条计算链和一段边界。</p></div>
+      <a class="head-link" href="#/tools?status=real">只看这三项</a>
     </div>
-    <div class="grid">${group.ids.map(toolById).filter(Boolean).map(toolCard).join("")}</div>
-  </section>`).join("");
+    <div class="calc-list">
+      ${items.map((tool, i) => `<a class="calc-item" href="#/tool/${tool.id}">
+        <span class="calc-no">${CN_INDEX[i + 1]}</span>
+        <span class="calc-main">
+          <span class="calc-title">${tool.name}</span>
+          <span class="calc-text">${REAL_TOOL_BLURB[tool.id] || tool.summary}</span>
+        </span>
+        <span class="calc-cta">开始计算 →</span>
+      </a>`).join("")}
+    </div>
+  </section>`;
+}
+
+/* 首页第三批：十一项样张按分类给入口，不再平铺十四张同权卡片 */
+function samplesEntrySection(startIndex = 3) {
+  return `<section class="section" id="samples">
+    <div class="section-head">
+      <span class="section-index">${CN_INDEX[startIndex] || ""}</span>
+      <div><h2>十一项交互样张</h2><p>只展示表单与结果结构，不冒充实测；适合先看看这套方法长什么样。</p></div>
+      <a class="head-link" href="#/tools?status=demo">进入样张目录</a>
+    </div>
+    <div class="shelf-entries">
+      ${TOOL_GROUPS.map((group) => {
+        const samples = group.ids.map(toolById).filter((tool) => tool && !REAL_TOOL_IDS.has(tool.id));
+        if (!samples.length) return "";
+        return `<a class="shelf-entry" href="#/tools?status=demo&shelf=shelf-${group.ids[0]}">
+          <span class="shelf-entry-head"><span class="shelf-entry-title">${group.name}</span><span class="shelf-entry-count">${samples.length} 项</span></span>
+          <span class="shelf-entry-names">${samples.map((tool) => tool.name).join(" · ")}</span>
+          <span class="shelf-entry-arrow">→</span>
+        </a>`;
+      }).join("")}
+    </div>
+  </section>`;
+}
+
+function methodSection(startIndex = 4) {
+  const points = [
+    ["规则写得出来", "每项计算都列出采用的规则、采用的历法与时间口径，以及换算的每一步。"],
+    ["数据不出本机", "所有换算在浏览器内完成，不调用服务端、不上传输入，也不写入任何后端。"],
+    ["边界明写在结果里", "结果会同时说明它不能解释什么，不构成医疗、法律、投资或婚姻决策建议。"]
+  ];
+  return `<section class="section" id="method">
+    <div class="section-head">
+      <span class="section-index">${CN_INDEX[startIndex] || ""}</span>
+      <div><h2>这套站点的做法</h2><p>不追求算得准，只追求每一步都看得见、查得到。</p></div>
+      <a class="head-link" href="#/about">查看方法说明</a>
+    </div>
+    <div class="method-strip">
+      ${points.map(([title, text], i) => `<div class="method-item">
+        <span class="method-no">${CN_INDEX[i + 1]}</span>
+        <span class="method-title">${title}</span>
+        <span class="method-text">${text}</span>
+      </div>`).join("")}
+    </div>
+  </section>`;
 }
 
 function homeTemplate() {
+  const chain = [
+    ["气", "环境如何流动与停留"],
+    ["五行", "材质与色彩的关系"],
+    ["八卦", "方位与宅命的对应"],
+    ["换算", "可核验的本地计算"]
+  ];
   return `<main class="page">
     <div class="wrap">
       <section class="hero hero-home">
         <svg class="ink-scape" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#ink-scape"></use></svg>
         <div class="hero-copy">
           <p class="hero-kicker">觀象 · 傳統術數導覽</p>
-          <h1>先读懂风水的来处，<br>再谈它的用法。</h1>
-          <p class="hero-lead">观象是一份可以慢慢读的传统术数导览：先讲清气、五行、八卦与罗盘的基本概念，再延展到十四种可以亲手尝试的方法；其中八字、宅向、姓名五格已接入本地确定性计算。</p>
+          <h1>先读懂来处，<br>再谈它的用法。</h1>
+          <p class="hero-lead">观象把传统术数拆成三层：概念从哪来、规则怎么推、结果到哪里为止。先读完，再决定要不要算。</p>
           <div class="hero-actions">
-            <a class="btn" href="#/knowledge">从知识指南开始</a>
-            <a class="btn btn-plain" href="#/tools">直接看工具</a>
+            <a class="btn btn-primary" href="#/knowledge">从知识指南开始</a>
+            <a class="btn btn-plain" href="#/tools?status=real">看 3 项可计算工具 →</a>
           </div>
-          <p class="hero-meta">12 篇原创导读 · 14 项工具（3 项可计算）· 结果均标注依据与边界</p>
+          <p class="hero-meta">12 篇导读 · 3 项本地计算 · 11 项交互样张</p>
         </div>
-        <div class="seal-stage" aria-hidden="true">
-          <span class="seal-halo"></span>
-          <span class="seal">观</span>
-          <span class="seal-caption">GUAN XIANG · 传统术数导览</span>
+        <div class="hero-map" aria-hidden="true">
+          <ol class="hero-chain">
+            ${chain.map(([key, value], i) => `<li>
+              <span class="chain-no">${CN_INDEX[i + 1]}</span>
+              <span class="chain-body"><span class="chain-k">${key}</span><span class="chain-v">${value}</span></span>
+            </li>`).join("")}
+          </ol>
+          <span class="seal seal-sm">观</span>
         </div>
       </section>
     </div>
-    <div class="wrap">${knowledgeSection()}</div>
-    <div class="wrap">${toolsSection(2)}</div>
+    <div class="wrap">${realToolsSection(1)}</div>
+    <div class="wrap">${knowledgeSection(2)}</div>
+    <div class="wrap">${samplesEntrySection(3)}</div>
+    <div class="wrap">${methodSection(4)}</div>
   </main>`;
 }
 
@@ -237,13 +313,54 @@ function knowledgeTemplate() {
 }
 
 function toolsTemplate() {
+  const shelves = TOOL_GROUPS.map((group, i) => {
+    const samples = group.ids.map(toolById).filter((tool) => tool && !REAL_TOOL_IDS.has(tool.id));
+    return { key: `shelf-${group.ids[0]}`, name: group.name, text: group.text, samples, ordinal: CN_INDEX[i + 1] };
+  }).filter((shelf) => shelf.samples.length);
+
   return `<main class="page"><div class="wrap">
-    <section class="hero">
+    <section class="hero hero-tools">
       <p class="hero-kicker">工具箱 · 十四法</p>
       <h1>工具箱</h1>
-      <p class="hero-lead">十四种传统方法。八字、宅向、姓名五格已接入本地确定性计算；其余为交互样张，只展示表单与结果结构，不冒充真实测算。</p>
+      <p class="hero-lead">三项本地可计算，十一项交互样张。可计算的工具会给出换算表、计算链与边界；样张只展示表单与结果结构，不冒充真实测算。</p>
+      <ul class="tools-stats">
+        <li><strong>3</strong><span>项本地计算</span></li>
+        <li><strong>11</strong><span>项交互样张</span></li>
+        <li><strong>0</strong><span>次服务端请求</span></li>
+      </ul>
     </section>
-    ${toolsSection(1)}
+
+    <div class="toolbar">
+      <div class="chips" id="tools-chips">
+        <button class="chip is-active" type="button" data-status="all">全部 14</button>
+        <button class="chip" type="button" data-status="real">仅看可计算 3</button>
+        <button class="chip" type="button" data-status="demo">仅看样张 11</button>
+      </div>
+      <nav class="anchors" id="tools-anchors" aria-label="分类锚点">
+        <button type="button" data-jump="calculable">可计算</button>
+        ${shelves.map((shelf) => `<button type="button" data-jump="${shelf.key}">${shelf.name}</button>`).join("")}
+      </nav>
+    </div>
+
+    <section class="section" id="calculable" data-kind="real">
+      <div class="section-head">
+        <span class="section-index">壹</span>
+        <div><h2>可直接计算</h2><p>本地确定性换算，结果附换算表、计算链与边界说明。</p></div>
+        <span class="shelf-count">3 项 · 结果可验证</span>
+      </div>
+      <div class="grid">${REAL_TOOL_ORDER.map(toolById).filter(Boolean).map(toolCard).join("")}</div>
+    </section>
+
+    <div id="tools-shelves">
+      ${shelves.map((shelf, i) => `<section class="section" id="${shelf.key}" data-kind="demo">
+        <div class="section-head">
+          <span class="section-index">${CN_INDEX[i + 2]}</span>
+          <div><h2>${shelf.name}</h2><p>${shelf.text}</p></div>
+          <span class="shelf-count">${shelf.samples.length} 项样张</span>
+        </div>
+        <div class="grid${shelf.samples.length <= 2 ? " grid-2" : ""}">${shelf.samples.map(toolCard).join("")}</div>
+      </section>`).join("")}
+    </div>
   </div></main>`;
 }
 
@@ -441,7 +558,10 @@ function render() {
   document.title = title;
 
   if (route.name === "knowledge") view.innerHTML = knowledgeTemplate();
-  else if (route.name === "tools") view.innerHTML = toolsTemplate();
+  else if (route.name === "tools") {
+    view.innerHTML = toolsTemplate();
+    applyToolsStatus(route.query && route.query.status === "real" ? "real" : route.query && route.query.status === "demo" ? "demo" : "all");
+  }
   else if (route.name === "article") view.innerHTML = articleTemplate(articleById(route.id));
   else if (route.name === "tool") view.innerHTML = toolPageTemplate(toolById(route.id));
   else if (route.name === "about") view.innerHTML = aboutTemplate();
@@ -476,6 +596,16 @@ function render() {
 
   window.scrollTo({ top: 0, behavior: "auto" });
   updateScrollUI();
+
+  /* 工具箱带 shelf 参数时，定位到对应分类 */
+  if (route.name === "tools" && route.query && route.query.shelf) {
+    const target = document.getElementById(route.query.shelf);
+    if (target && !target.hidden) {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 24), behavior: "auto" });
+      });
+    }
+  }
 
   /* Attach scroll-reveal to fresh content */
   attachReveals();
@@ -570,6 +700,39 @@ function attachReveals() {
   }
   document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => revealObserver.observe(el));
 }
+
+/* 工具箱：状态切换（全部 / 仅可计算 / 仅样张）与分类锚点 */
+function applyToolsStatus(status) {
+  const chips = document.querySelectorAll("#tools-chips .chip");
+  if (!chips.length) return;
+  chips.forEach((button) => button.classList.toggle("is-active", button.dataset.status === status));
+  const realSection = document.getElementById("calculable");
+  const shelves = document.getElementById("tools-shelves");
+  if (realSection) realSection.hidden = status === "demo";
+  if (shelves) shelves.hidden = status === "real";
+  document.querySelectorAll('#tools-anchors [data-jump="calculable"]').forEach((button) => {
+    button.hidden = status === "demo";
+  });
+  document.querySelectorAll("#tools-shelves > .section").forEach((section) => {
+    section.hidden = status === "real";
+  });
+  /* 过滤切换后，被 display:none 挡住的落墨可能永远不触发，直接补为已可见 */
+  document.querySelectorAll("#calculable .reveal, #tools-shelves .reveal").forEach((el) => el.classList.add("is-visible"));
+}
+
+document.addEventListener("click", (event) => {
+  const chip = event.target.closest("#tools-chips [data-status]");
+  if (chip) {
+    applyToolsStatus(chip.dataset.status);
+    return;
+  }
+  const jump = event.target.closest("#tools-anchors [data-jump]");
+  if (jump) {
+    const target = document.getElementById(jump.dataset.jump);
+    if (!target || target.hidden) return;
+    window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 24), behavior: "smooth" });
+  }
+});
 
 /* 知识页分类筛选：只替换目录行，不重渲染整页 */
 document.addEventListener("click", (event) => {

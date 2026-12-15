@@ -149,7 +149,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* 首页长卷：远山在文字之后，山脚化入宣纸 */
 .hero-home {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 320px;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 300px;
   gap: 48px; align-items: center; min-height: 540px;
   padding: 68px 0 56px; overflow: hidden; isolation: isolate;
 }
@@ -180,6 +180,36 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* 观字印 */
 .seal-stage { position: relative; z-index: 1; display: grid; place-items: center; min-height: 320px; isolation: isolate; }
+
+/* 首屏右侧主视觉：气 → 五行 → 八卦 → 换算的注释链 + 小印章 */
+.hero-map {
+  position: relative; z-index: 1; display: grid; justify-items: start; align-content: center;
+  gap: 28px; padding-left: 8px;
+}
+.hero-chain { display: grid; gap: 0; width: 100%; }
+.hero-chain li {
+  position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr);
+  gap: 14px; padding: 0 0 22px 0;
+}
+.hero-chain li::before {
+  content: ""; position: absolute; left: 9px; top: 22px; bottom: 4px; width: 1px;
+  background: linear-gradient(180deg, var(--line-2), rgba(216, 206, 187, .2));
+}
+.hero-chain li:last-child { padding-bottom: 0; }
+.hero-chain li:last-child::before { display: none; }
+.chain-no {
+  position: relative; z-index: 1; width: 19px; height: 19px; margin-top: 3px;
+  display: grid; place-items: center; background: var(--paper);
+  border: 1px solid var(--line-2); border-radius: 50%;
+  font-family: var(--font-display); font-size: 10.5px; color: var(--cinnabar);
+}
+.chain-k { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: .04em; }
+.chain-v { display: block; margin-top: 2px; color: var(--ink-3); font-size: 12.5px; line-height: 1.7; letter-spacing: .02em; }
+.seal-sm {
+  width: 132px; height: 132px; font-size: 74px; justify-self: end;
+  transform: rotate(-4deg);
+}
+.seal-sm::after { font-size: 11px; right: 7px; bottom: 3px; }
 .seal-halo {
   position: absolute; width: 272px; height: 272px; border-radius: 50%;
   border: 1px solid rgba(156, 59, 46, .2);
@@ -328,6 +358,76 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .card-foot::after { content: "→"; color: var(--cinnabar); transition: transform .24s; }
 .card:hover .card-foot::after { transform: translateX(4px); }
+
+/* 固定文字徽标：本地计算 / 交互样张（不只靠颜色区分） */
+.card-badge {
+  position: absolute; top: 12px; right: 12px; z-index: 3;
+  padding: 4px 9px; background: rgba(245, 241, 230, .92); color: var(--ink-3);
+  border: 1px solid var(--line-2); font-size: 11px; letter-spacing: .1em; line-height: 1;
+}
+.card-badge.is-real { color: var(--indigo); border-color: var(--indigo); background: rgba(245, 241, 230, .96); }
+.card-real { border-color: rgba(47, 74, 82, .32); }
+.card-real:hover, .card-real:focus-visible { border-color: var(--indigo); }
+
+/* ============ 首页：可计算工具清单 ============ */
+.calc-list { border-top: 1px solid var(--line); }
+.calc-item {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 6px 20px;
+  padding: 22px 4px; border-bottom: 1px solid var(--line);
+  transition: border-color .3s, background .3s;
+}
+.calc-item:hover { border-color: var(--line-2); background: rgba(236, 229, 213, .34); }
+.calc-no { font-family: var(--font-display); font-size: 20px; color: var(--cinnabar); letter-spacing: .08em; }
+.calc-title { display: block; font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.5; }
+.calc-text { display: block; margin-top: 4px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+.calc-cta {
+  color: var(--ink-2); font-size: 13.5px; letter-spacing: .06em; white-space: nowrap;
+  transition: color .2s, transform .24s;
+}
+.calc-item:hover .calc-cta { color: var(--cinnabar); transform: translateX(4px); }
+
+/* ============ 首页：样张分类入口 ============ */
+.shelf-entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.shelf-entry {
+  position: relative; display: block; padding: 22px 34px 22px 0; border-top: 1px solid var(--line);
+  transition: border-color .3s;
+}
+.shelf-entry:hover { border-color: var(--cinnabar); }
+.shelf-entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.shelf-entry-title { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+.shelf-entry-count { color: var(--ink-4); font-size: 12px; letter-spacing: .08em; }
+.shelf-entry-names { display: block; margin-top: 6px; color: var(--ink-3); font-size: 13.5px; line-height: 1.8; }
+.shelf-entry-arrow {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  color: var(--cinnabar); font-size: 15px; transition: transform .24s;
+}
+.shelf-entry:hover .shelf-entry-arrow { transform: translate(4px, -50%); }
+
+/* ============ 首页：方法承诺 ============ */
+.method-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; border-top: 1px solid var(--line); }
+.method-item { padding: 24px 0 4px; }
+.method-no { display: block; font-family: var(--font-display); font-size: 13px; color: var(--cinnabar); letter-spacing: .16em; }
+.method-title { display: block; margin-top: 8px; font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+.method-text { display: block; margin-top: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.9; }
+
+/* ============ 工具箱：统计与筛选条 ============ */
+.tools-stats { display: flex; flex-wrap: wrap; gap: 0 40px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+.tools-stats li { display: flex; align-items: baseline; gap: 8px; }
+.tools-stats strong { font-family: var(--font-display); font-size: 26px; font-weight: 600; color: var(--ink); }
+.tools-stats span { color: var(--ink-3); font-size: 13px; letter-spacing: .04em; }
+
+.toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 16px 28px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.toolbar .chips { margin-bottom: 0; }
+.anchors { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.anchors button {
+  padding: 2px 0; border: 0; border-bottom: 1px solid transparent; background: transparent;
+  color: var(--ink-2); font-size: 13px; letter-spacing: .04em; transition: color .2s, border-color .2s;
+}
+.anchors button:hover { color: var(--cinnabar); border-color: var(--cinnabar); }
+.shelf-count { flex: 0 0 auto; color: var(--ink-3); font-size: 12.5px; letter-spacing: .06em; }
 
 /* ============ 目录：知识指南 ============ */
 .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
@@ -676,6 +776,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-home { grid-template-columns: 1fr; gap: 26px; padding: 58px 0 52px; min-height: 0; }
   .ink-scape { height: 66%; }
   .seal-stage { min-height: 280px; justify-items: center; }
+  .hero-map { justify-items: stretch; padding-left: 0; }
+  .hero-chain { max-width: 420px; }
+  .seal-sm { justify-self: end; }
+  .shelf-entries { grid-template-columns: 1fr; }
+  .method-strip { grid-template-columns: 1fr; gap: 0; border-top: 0; }
+  .method-item { padding: 18px 0; border-top: 1px solid var(--line); }
   .reading::before { display: none; }
 }
 
@@ -707,6 +813,18 @@ ul { margin: 0; padding: 0; list-style: none; }
   .seal::after { font-size: 11px; right: 7px; bottom: 4px; }
   .seal-halo { width: 214px; height: 214px; }
   .seal-caption { font-size: 10px; letter-spacing: .22em; }
+  .seal-sm { width: 104px; height: 104px; font-size: 56px; }
+  .chain-k { font-size: 17px; }
+  .chain-v { font-size: 12px; }
+  .calc-item { grid-template-columns: 30px minmax(0, 1fr); gap: 4px 14px; padding: 18px 0; }
+  .calc-no { grid-row: 1 / span 2; font-size: 17px; }
+  .calc-title { font-size: 19px; }
+  .calc-cta { grid-column: 2; margin-top: 6px; font-size: 12.5px; }
+  .shelf-entry { padding-right: 28px; }
+  .toolbar { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .anchors { gap: 6px 16px; }
+  .tools-stats { gap: 0 24px; }
+  .tools-stats strong { font-size: 22px; }
   .panel { padding: 24px 20px 20px; }
   .result-head strong { font-size: 36px; }
   .result-rich .result-head strong { font-size: 21px; }
