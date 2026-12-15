@@ -1,0 +1,215 @@
+/* 观象 v2 · 设计令牌（阶段 0 草案 v0.1）
+   与 design-spec.md 一一对应；本文件只放令牌，不含任何布局与组件样式。
+   命名约定：--{层级}-{语义}-{强度}；不要按颜色名（如 --brown）命名，按用途命名。
+   所有对比度值均为在 --color-paper（#F7F3EA）上的实测值，可用 design-spec.md 附录脚本复算。 */
+
+:root {
+  /* ============ 1. 色彩 · 纸（80% 面积） ============ */
+  --color-paper: #f7f3ea;        /* 页面底 */
+  --color-paper-2: #efe8da;      /* 分区底、卡片底、表格斑马 */
+  --color-paper-3: #fbf8f1;      /* 内容卡、输入框底 */
+  --color-paper-ink: #e5dccb;    /* 纸面加深（选中底、hover 底） */
+
+  /* ============ 2. 色彩 · 墨（文字层级） ============ */
+  --color-ink: #2b2723;          /* 正文/标题，13.38:1 */
+  --color-ink-2: #4a443c;        /* 次级正文，8.69:1 */
+  --color-ink-3: #5c564b;        /* 辅助文字，6.57:1 */
+  --color-text-muted: #6b6459;   /* 最小可用文字（≥12px），5.28:1；禁止再浅 */
+  --color-text-invert: #fbf8f1;  /* 深底上的文字，6.43:1（在 cinnabar 上） */
+
+  /* ============ 3. 色彩 · 木（15% 面积，结构与温度） ============ */
+  --color-wood-light: #c9a87b;   /* 装饰线、图版木色，2.02:1，禁止承载文字 */
+  --color-wood: #a97f52;         /* 分割线、图标描边、交互边界，3.24:1（非文字 UI 达标） */
+  --color-walnut: #6e5138;       /* 图版框线、二级标题，6.55:1 */
+  --color-wood-wash: rgba(201, 168, 123, 0.18);  /* 木色晕染底 */
+
+  /* ============ 4. 色彩 · 朱砂（≤5% 面积，只做语义强调） ============ */
+  --color-cinnabar: #9c3b2e;     /* 印章、竖排编号、主 CTA、关键标记，6.16:1 */
+  --color-cinnabar-deep: #7a2b21;/* 按压态 */
+  --color-cinnabar-wash: rgba(156, 59, 46, 0.10);/* 选中底、错误底 */
+
+  /* ============ 5. 色彩 · 雾（山水留白的“虚”） ============ */
+  --color-mist: #7c8c88;         /* 雾气层、装饰线，3.18:1，禁止承载文字 */
+  --color-mist-deep: #5e6e6a;    /* 需要可读的雾色标注，4.84:1 */
+  --color-mist-wash: rgba(124, 140, 136, 0.14);
+
+  /* ============ 6. 色彩 · 语义映射（组件只引用这一层） ============ */
+  --surface-page: var(--color-paper);
+  --surface-section: var(--color-paper-2);
+  --surface-card: var(--color-paper-3);
+  --surface-inverse: var(--color-ink);
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-ink-3);
+  --text-meta: var(--color-text-muted);
+  --text-accent: var(--color-cinnabar);
+  --border-decorative: var(--color-wood-light);
+  --border-default: var(--color-wood);
+  --border-strong: var(--color-walnut);
+  --border-inverse: rgba(251, 248, 241, 0.22);
+  --focus-ring: var(--color-cinnabar);
+  --state-good: #2f5b4e;         /* 吉/通过，6.95:1 */
+  --state-half: #8a6a32;         /* 半吉/待确认，4.53:1；仅限纸底，paper-2 上仅 4.11 */
+  --state-bad: var(--color-cinnabar);
+
+  /* ============ 7. 字体族 ============ */
+  --font-display: "Guangxiang Serif", "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif;
+  --font-body: "Guangxiang Sans", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", sans-serif;
+  --font-numeral: "Guangxiang Serif", "Source Han Serif SC", Georgia, serif; /* 编号/统计数字 */
+
+  /* ============ 8. 字阶（mobile-first，桌面在断点内覆盖） ============ */
+  /* 尺寸 | 行高 | 字重 | 字距 | 用途 */
+  --fs-display: 34px;      --lh-display: 1.34; --ls-display: 0.01em;  /* 首页主张 */
+  --fs-title-1: 28px;      --lh-title-1: 1.40; --ls-title-1: 0.01em;  /* 页面 H1 */
+  --fs-title-2: 22px;      --lh-title-2: 1.50; --ls-title-2: 0.02em;  /* 段落 H2 */
+  --fs-title-3: 18px;      --lh-title-3: 1.55; --ls-title-3: 0.02em;  /* 卡片/条目标题 H3 */
+  --fs-title-4: 16px;      --lh-title-4: 1.60; --ls-title-4: 0.02em;  /* 小标题 H4 */
+  --fs-body: 16px;         --lh-body: 1.95;    --ls-body: 0.01em;     /* 正文 */
+  --fs-body-s: 15px;       --lh-body-s: 1.90;  --ls-body-s: 0.01em;   /* 紧凑正文 */
+  --fs-caption: 13px;      --lh-caption: 1.75; --ls-caption: 0.03em;  /* 元信息（≥5.28:1） */
+  --fs-micro: 12px;        --lh-micro: 1.65;   --ls-micro: 0.06em;    /* 徽标、编号，最小字号 */
+  --fs-vertical: 14px;     --lh-vertical: 1.00;--ls-vertical: 0.20em; /* 竖排题签/编号 */
+
+  --measure-prose: 34em;   /* 正文最大行宽（约 34 汉字/行 + 标点） */
+  --measure-lead: 30em;    /* 导语最大行宽 */
+
+  /* ============ 9. 栅格与布局 ============ */
+  --layout-max: 1200px;
+  --layout-prose: 760px;
+  --layout-narrow: 640px;
+  --layout-gutter: 20px;        /* 移动端左右留白 */
+  --grid-columns: 12;
+  --grid-gap: 16px;
+
+  /* ============ 10. 间距（8pt 阶梯 + 4 的补位） ============ */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 56px;
+  --space-9: 64px;
+  --space-10: 80px;
+  --space-11: 96px;
+  --space-12: 128px;
+  --section-padding-y: 64px;    /* 段落上下留白（桌面 96，见断点） */
+  --stack-gap: 24px;            /* 段落内部块间距 */
+
+  /* ============ 11. 形状与描边 ============ */
+  --radius-none: 0;
+  --radius-xs: 2px;             /* 全站默认；不做大圆角卡片 */
+  --radius-sm: 4px;             /* 输入框内边 */
+  --border-width-hair: 1px;
+  --border-width-rule: 2px;     /* 段落分隔、图版内框 */
+
+  /* ============ 12. 阴影（极克制，暖调，不做出浮起感） ============ */
+  --shadow-none: none;
+  --shadow-hover: 0 18px 32px -28px rgba(43, 39, 35, 0.42);
+  --shadow-panel: 0 12px 28px -30px rgba(43, 39, 35, 0.38);
+
+  /* ============ 13. 动效 ============ */
+  /* 缓动：silk 用于入场与位移；breath 用于常驻呼吸；linear 只用于进度条 */
+  --ease-silk: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-breath: cubic-bezier(0.37, 0, 0.63, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* 时长 */
+  --dur-instant: 120ms;
+  --dur-fast: 200ms;
+  --dur-hover: 240ms;
+  --dur-enter: 800ms;           /* 落墨入场，只播一次 */
+  --dur-route: 420ms;
+  /* 常驻动效（卡片必须“静置可见”，因此周期在 8–24s，位移幅度写死） */
+  --dur-mist: 22000ms;          /* 页面雾气横移 2–3% */
+  --dur-cloud: 12000ms;         /* 图版云气上下 ±4px */
+  --dur-sheen: 8000ms;          /* 游光扫过一次 */
+  --dur-plate-zoom: 9000ms;     /* 图版极缓缩放 1 → 1.04 */
+  --dur-accent-breath: 3600ms;  /* 朱砂标记呼吸 0.9 ↔ 1 */
+  --delay-stagger: 80ms;        /* 同组卡片落墨错峰，最多叠 3 档 */
+
+  /* 幅度（写进令牌，避免每个组件各写一套） */
+  --amp-mist-shift: 2.5%;
+  --amp-cloud-shift: 4px;
+  --amp-plate-zoom: 1.04;
+  --amp-lift-hover: -2px;       /* 卡片 hover 只抬 2px */
+  --opacity-mist-min: 0.18;
+  --opacity-mist-max: 0.35;
+  --opacity-accent-min: 0.90;
+
+  /* ============ 14. 层级 ============ */
+  --z-base: 0;
+  --z-plate: 1;
+  --z-sticky: 20;
+  --z-progress: 40;
+  --z-toast: 60;
+  --z-modal: 80;
+
+  /* ============ 15. 交互尺寸（可访问性下限） ============ */
+  --tap-min: 44px;
+  --control-h: 44px;
+  --control-h-sm: 36px;         /* 仅桌面端紧凑场景，移动端必须回落到 44 */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+}
+
+/* ============ 断点：md 640 / lg 880 / xl 1120 ============
+   规则：组件只写“移动优先”的默认值，断点内只做覆盖，不做重置。
+   640：单列 → 双列；字号 +1 档
+   880：双列 → 三列；工具页由上下结构改为左右结构
+   1120：容器撑满 1200，字阶到桌面档 */
+@media (min-width: 640px) {
+  :root {
+    --layout-gutter: 28px;
+    --grid-gap: 20px;
+    --fs-display: 42px;
+    --fs-title-1: 32px;
+    --fs-title-2: 24px;
+    --section-padding-y: 80px;
+  }
+}
+
+@media (min-width: 880px) {
+  :root {
+    --grid-gap: 24px;
+    --fs-display: 48px;
+    --fs-title-1: 36px;
+    --fs-title-2: 26px;
+    --fs-title-3: 19px;
+  }
+}
+
+@media (min-width: 1120px) {
+  :root {
+    --layout-gutter: 32px;
+    --grid-gap: 28px;
+    --fs-display: 54px;
+    --fs-title-1: 40px;
+    --section-padding-y: 96px;
+  }
+}
+
+/* ============ 降级：读屏偏好减少动态 ============
+   规范要求：常驻动效全部停止，但视觉层次保留（雾层固定、朱砂保持 1.0 不透明度），
+   不允许出现“元素消失”或“内容为空”的降级结果。 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-enter: 1ms;
+    --dur-route: 1ms;
+    --dur-mist: 1ms;
+    --dur-cloud: 1ms;
+    --dur-sheen: 1ms;
+    --dur-plate-zoom: 1ms;
+    --dur-accent-breath: 1ms;
+    --amp-mist-shift: 0;
+    --amp-cloud-shift: 0;
+    --amp-plate-zoom: 1;
+    --amp-lift-hover: 0;
+    --opacity-accent-min: 1;
+  }
+}
+
+/* ============ 暗色（预留，不在阶段 0 实现） ============
+   若后续要做夜间阅读，只改语义层变量，不改组件；要求正文对比度 ≥7:1。
+   @media (prefers-color-scheme: dark) { :root { --surface-page: #201d19; ... } } */

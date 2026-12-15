@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>观象 v2 · 图版样板与两档观感对照</title>
+<link rel="stylesheet" href="design-tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--color-paper); color: var(--color-ink);
+    font: 16px/1.9 var(--font-body); -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { margin: 0; font-weight: 500; font-family: var(--font-display); }
+  p { margin: 0; }
+  .wrap { width: min(1200px, 100% - 48px); margin: 0 auto; }
+  header.page-head { padding: 56px 0 32px; border-bottom: 1px solid var(--border-decorative); }
+  .kicker { color: var(--color-cinnabar); font-size: 12px; letter-spacing: .28em; }
+  h1 { margin-top: 12px; font-size: var(--fs-title-1); line-height: 1.4; }
+  .lead { margin-top: 12px; max-width: 46em; color: var(--text-secondary); font-size: 15px; }
+  section { padding: 48px 0; border-bottom: 1px solid var(--border-decorative); }
+  h2 { font-size: var(--fs-title-2); line-height: 1.5; }
+  h2 .no { color: var(--color-cinnabar); font-size: 14px; margin-right: 10px; letter-spacing: .16em; }
+  .note { margin-top: 8px; color: var(--text-meta); font-size: 13px; }
+  .spec { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0 24px; margin-top: 28px; }
+  .spec div { border-top: 1px solid var(--border-default); padding-top: 10px; }
+  .spec dt { color: var(--text-meta); font-size: 12px; letter-spacing: .06em; }
+  .spec dd { margin: 2px 0 0; font-family: var(--font-numeral); font-size: 15px; }
+  .row { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 48px; align-items: end; margin-top: 28px; }
+  .row.rev { grid-template-columns: 300px minmax(0,1fr); }
+  .col-label { color: var(--text-meta); font-size: 12px; letter-spacing: .1em; margin-bottom: 10px; }
+  .stage { border: 1px solid var(--border-decorative); background: var(--color-paper-2); padding: 20px; }
+  .stage img { display: block; width: 100%; height: auto; background: var(--color-paper); }
+  .stage.w900 img { width: 900px; max-width: 100%; }
+  .stage.w300 img { width: 300px; }
+  .card-mock { width: 300px; border: 1px solid var(--border-decorative); background: var(--color-paper-3); }
+  .card-mock .media { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--color-paper-2); }
+  .card-mock .media img { width: 100%; height: 100%; object-fit: cover; }
+  .card-mock .seal { position: absolute; top: 0; left: 14px; padding: 8px 4px 10px; background: var(--color-cinnabar);
+    color: var(--color-text-invert); font-family: var(--font-display); font-size: 12px; line-height: 1;
+    writing-mode: vertical-rl; letter-spacing: .16em; }
+  .card-mock .body { padding: 16px 18px 18px; }
+  .card-mock .meta { color: var(--color-cinnabar); font-size: 12px; letter-spacing: .08em; }
+  .card-mock h3 { margin-top: 6px; font-size: 18px; line-height: 1.55; }
+  .card-mock p { margin-top: 6px; color: var(--text-secondary); font-size: 13px; line-height: 1.8; }
+  .bad { outline: 1px dashed var(--color-cinnabar); outline-offset: 8px; }
+  .bad-tag { display: inline-block; margin-bottom: 10px; padding: 2px 8px; border: 1px solid var(--color-cinnabar);
+    color: var(--color-cinnabar); font-size: 11px; letter-spacing: .08em; }
+  .good-tag { display: inline-block; margin-bottom: 10px; padding: 2px 8px; border: 1px solid var(--state-good);
+    color: var(--state-good); font-size: 11px; letter-spacing: .08em; }
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 14px; }
+  th, td { border: 1px solid var(--border-decorative); padding: 10px 12px; text-align: left; vertical-align: top; }
+  thead th { background: var(--color-paper-2); font-weight: 500; color: var(--text-secondary); }
+  td { color: var(--text-secondary); }
+  td strong { color: var(--text-primary); font-weight: 500; }
+  .swatches { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 12px; margin-top: 20px; }
+  .swatch { font-size: 11px; color: var(--text-meta); }
+  .swatch i { display: block; height: 56px; margin-bottom: 6px; border: 1px solid var(--border-decorative); }
+  .type-strip { margin-top: 22px; }
+  .type-strip div { border-bottom: 1px dashed var(--border-decorative); padding: 10px 0; }
+  .verdict { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; margin-top: 24px; }
+  .verdict article { border-top: 2px solid var(--color-cinnabar); padding-top: 14px; }
+  .verdict h4 { font-size: 15px; letter-spacing: .04em; }
+  .verdict p { margin-top: 8px; color: var(--text-secondary); font-size: 13.5px; line-height: 1.85; }
+  footer { padding: 32px 0 64px; color: var(--text-meta); font-size: 12.5px; }
+  @media (max-width: 1080px) {
+    .row, .row.rev { grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    .spec { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px 24px; }
+    .verdict { grid-template-columns: 1fr; }
+    .swatches { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="kicker">阶段 0 · 视觉基准</p>
+    <h1>图版样板与两档观感对照</h1>
+    <p class="lead">两套线描样板按《设计规范》§4 的线宽公式与 §6 的素材规则绘制：详情档 1200×900（显示 900px）、卡片档 600×450（显示 300px）。页面本身也使用新令牌，可直接当配色与字阶的观感样本。</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2><span class="no">零</span>令牌速览</h2>
+    <p class="note">面积配额：纸 60% / 木 15% / 墨（文字）15% / 朱砂 ≤5% / 雾 ≤5%。</p>
+    <div class="swatches">
+      <div class="swatch"><i style="background:#F7F3EA"></i>paper<br>#F7F3EA</div>
+      <div class="swatch"><i style="background:#EFE8DA"></i>paper-2<br>#EFE8DA</div>
+      <div class="swatch"><i style="background:#6E5138"></i>walnut<br>#6E5138</div>
+      <div class="swatch"><i style="background:#A97F52"></i>wood<br>#A97F52</div>
+      <div class="swatch"><i style="background:#C9A87B"></i>wood-light<br>#C9A87B</div>
+      <div class="swatch"><i style="background:#9C3B2E"></i>cinnabar<br>#9C3B2E</div>
+      <div class="swatch"><i style="background:#7C8C88"></i>mist<br>#7C8C88</div>
+    </div>
+    <div class="type-strip">
+      <div style="font-family:var(--font-display);font-size:34px;line-height:1.34">先读懂来处，再谈它的用法。</div>
+      <div style="font-size:22px;font-family:var(--font-display)">风水入门指南 / 三项可本地计算</div>
+      <div style="font-size:16px;line-height:1.95;max-width:34em">正文：观象把传统术数拆成三层——概念从哪来、规则怎么推、结果到哪里为止。行宽不超过 34em，行高 1.95。</div>
+      <div style="font-size:13px;color:var(--text-meta)">元信息 13px / --color-text-muted 5.28:1（旧版此处为 3.43:1）</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="no">壹</span>工具页封面 · 宅向推生年</h2>
+    <p class="note">天圆地方 + 二十四山刻度 + 后天八卦；朱砂指针指南（传统罗盘红头指南），针长约为画布短边 13%。</p>
+
+    <div class="row">
+      <div>
+        <p class="col-label">详情档 · 显示 900px（1200×900，线宽 ≈1.6px）</p>
+        <div class="stage w900"><img src="plates/tool-zhaixiang.svg" alt="宅向推生年图版：罗盘与朱砂指针"></div>
+      </div>
+      <div>
+        <p class="col-label">卡片档 · 显示 300px（600×450，线宽 ≈1.2px）</p>
+        <div class="stage w300"><img src="plates/tool-zhaixiang@card.svg" alt="宅向推生年图版卡片档"></div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <div><dt>主体占幅（短边）</dt><dd>540 / 900 = 60%</dd></div>
+      <div><dt>四周留白</dt><dd>≈38%（右侧更宽）</dd></div>
+      <div><dt>朱砂尺寸</dt><dd>针 120 ≈ 13% 短边</dd></div>
+      <div><dt>线宽（900px 显示）</dt><dd>1.1–1.6px</dd></div>
+    </div>
+
+    <div class="row">
+      <div>
+        <span class="good-tag">正例：卡片档 600×450 @ 300px</span>
+        <div class="card-mock">
+          <div class="media">
+            <img src="plates/tool-zhaixiang@card.svg" alt="">
+            <span class="seal">贰</span>
+          </div>
+          <div class="body">
+            <span class="meta">居住空间 · 方位计算</span>
+            <h3>宅向推生年</h3>
+            <p>从住宅坐向与出生年份，看传统宅命关系。</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="bad-tag">反例：详情档缩到 300px</span>
+        <div class="card-mock bad">
+          <div class="media">
+            <img src="plates/tool-zhaixiang.svg" alt="">
+            <span class="seal">贰</span>
+          </div>
+          <div class="body">
+            <span class="meta">居住空间 · 方位计算</span>
+            <h3>宅向推生年</h3>
+            <p>线条塌成 0.4px，刻度和卦爻糊成一片。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="no">贰</span>知识精选 · 风水入门（气）</h2>
+    <p class="note">月洞窗 + 云气 + 朱砂“气聚之处”；窗直径 420，占短边 52.5%。文章封面不再复用工具图版。</p>
+
+    <div class="row">
+      <div>
+        <p class="col-label">详情档 · 显示 900px（1200×800，线宽 ≈1.6px）</p>
+        <div class="stage w900"><img src="plates/knowledge-qi.svg" alt="风水入门图版：月洞窗与云气"></div>
+      </div>
+      <div>
+        <p class="col-label">卡片档 · 显示 300px（600×400，线宽 ≈1.2px）</p>
+        <div class="stage w300"><img src="plates/knowledge-qi@card.svg" alt="风水入门图版卡片档"></div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <div><dt>主体占幅（短边）</dt><dd>420 / 800 = 52.5%</dd></div>
+      <div><dt>四周留白</dt><dd>≈40%（右下最宽）</dd></div>
+      <div><dt>朱砂尺寸</dt><dd>点直径 55 ≈ 6.9% 短边</dd></div>
+      <div><dt>线宽（900px 显示）</dt><dd>1.1–1.6px</dd></div>
+    </div>
+
+    <div class="row rev">
+      <div>
+        <span class="good-tag">正例：卡片档 @ 300px</span>
+        <div class="card-mock">
+          <div class="media">
+            <img src="plates/knowledge-qi@card.svg" alt="">
+            <span class="seal">壹</span>
+          </div>
+          <div class="body">
+            <span class="meta">风水基础 · 6 分钟</span>
+            <h3>什么是风水：从「气」的流动开始</h3>
+            <p>先看气从哪来、怎么走、在哪里停。</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="bad-tag">反例：详情档缩到 300px</span>
+        <div class="card-mock bad">
+          <div class="media">
+            <img src="plates/knowledge-qi.svg" alt="">
+            <span class="seal">壹</span>
+          </div>
+          <div class="body">
+            <span class="meta">风水基础 · 6 分钟</span>
+            <h3>什么是风水：从「气」的流动开始</h3>
+            <p>窗棂与云气同时变细，主体撑不住卡片。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="no">叁</span>两档观感结论</h2>
+    <div class="verdict">
+      <article>
+        <h4>300px（卡片）</h4>
+        <p>卡片档线条落在 1.2px，缩略状态下刻度与卦爻仍可辨；留白比例让卡片显“轻”，与旧版“空画框”不同——主体有明确重心。</p>
+        <p>需要盯的一点：8 个卦爻在 300px 下属于最小可读单元，若后续把卡片宽度下探到 260px，应再出一档 480×360 素材。</p>
+      </article>
+      <article>
+        <h4>900px（详情）</h4>
+        <p>刻度、卦爻、天池分层清楚，没有出现旧版“扫描件边缘”和纸色差；朱砂只有一处（针/点），视线落点单一。</p>
+        <p>可再收的地方：罗盘外圈与地盘方框距离偏近，可加 8px；云气末端小卷在 900px 下略细，正式稿可加至 1.3px。</p>
+      </article>
+      <article>
+        <h4>反例说明了什么</h4>
+        <p>同一张图服务 300/900 两档时，300px 处线条塌到 0.4px——这正是旧版卡片“看着发虚、图文不像一套”的根因，不是审美偏好问题。</p>
+        <p>结论：两档素材必须分开出，这条规则要在阶段 3 的素材交付清单里逐张核对。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="no">肆</span>参数核对</h2>
+    <table>
+      <thead>
+        <tr><th>检查项</th><th>规范要求</th><th>本样板实测</th><th>结论</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>主体占幅</td><td>短边的 45–60%</td><td>工具 60% / 知识 52.5%</td><td>通过</td></tr>
+        <tr><td>四周留白</td><td>≥35%，且一侧明显更宽</td><td>≈38% / ≈40%</td><td>通过</td></tr>
+        <tr><td>朱砂语义与尺寸</td><td>有语义、≥6% 短边</td><td>指针 13%；气聚点 6.9%</td><td>通过</td></tr>
+        <tr><td>线宽（两档）</td><td>1.1–1.3px，关键轮廓 ≤1.6px</td><td>1.1–1.6px</td><td>通过</td></tr>
+        <tr><td>纸底</td><td>透明底或统一 #F7F3EA</td><td>透明底，由组件铺纸</td><td>通过</td></tr>
+        <tr><td>图内文字</td><td>0 处</td><td>0 处（题签由组件渲染）</td><td>通过</td></tr>
+        <tr><td>单图体积</td><td>详情 ≤80KB / 卡片 ≤35KB</td><td>7.6KB / 6.3KB（SVG，未压缩）</td><td>通过</td></tr>
+        <tr><td>禁用元素</td><td>无 3D、无墨团、无渐变阴影、无扫描暗边</td><td>无</td><td>通过</td></tr>
+      </tbody>
+    </table>
+    <p class="note">后续替换：按同名同 viewBox 替换 `plates/` 下文件即可，组件只认 `@detail` / `@card` 两档命名；替换后回到本页做 300/900 并排比对，线宽与占幅误差 ≤8% 视为通过。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">观象 v2 · 阶段 0 视觉基准 · 本页仅用于评审，不含业务逻辑。</div>
+</footer>
+
+</body>
+</html>
