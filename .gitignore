@@ -1,0 +1,21 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.trae/
+*.swp
+*.swo
+
+# Node (future)
+node_modules/
+package-lock.json
+
+# Python (dev server cache)
+__pycache__/
+*.pyc
+
+# Outside review artifacts (parent folder level)
+guanxiang-review-pack/
+guanxiang-review-pack.zip
