@@ -6,6 +6,9 @@
 
 ## 一、结论
 
+> **状态更新（2026-12-16）：负责人已确认参考站就是 `chinesefengshui.net`。**
+> 本站自此正式作为**甲方向（堪舆图志）的对照基准**，逐页差距分析见 [benchmark-chinesefengshui.md](./benchmark-chinesefengshui.md)。本节以下的检索与判定过程保留为原始记录。
+
 **最吻合：`chinesefengshui.net`（Chinese Feng Shui Online Calculation Tool），置信度高（约 0.85–0.9），四项特征全部命中，且是唯一四项全中的候选。**
 
 三条最硬的证据（互相独立）：
